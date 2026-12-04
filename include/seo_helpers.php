@@ -89,17 +89,13 @@ if (!function_exists('bk_base_url')) {
 
 if (!function_exists('bk_post_url')) {
     /**
-     * Returns clean SEO permalink for a blog post with encoded ID:
-     * e.g. /post/bk2lrq/mastering-seo-guide
+     * Returns clean root-level SEO permalink for a blog post:
+     * e.g. /mastering-seo-guide
      */
     function bk_post_url($post_or_id, $title = '', $slug = '') {
-        $id = 0;
         if (is_array($post_or_id)) {
-            $id = (int)($post_or_id['id'] ?? 0);
             $title = $post_or_id['title'] ?? '';
             $slug = $post_or_id['slug'] ?? '';
-        } else {
-            $id = (int)$post_or_id;
         }
 
         if (empty($slug) && !empty($title)) {
@@ -108,8 +104,7 @@ if (!function_exists('bk_post_url')) {
             $slug = 'post';
         }
 
-        $encoded_id = bk_encode_id($id);
-        return '/post/' . $encoded_id . '/' . $slug;
+        return '/' . ltrim($slug, '/');
     }
 }
 

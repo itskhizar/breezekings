@@ -61,10 +61,11 @@ if (!$post || $post['status'] !== 'Published') {
     exit();
 }
 
-// 301 Redirect old /single.php?id=... to clean SEO permalink
+// 301 Redirect old /single.php?id=..., /post/..., /blog/... or mismatched slug to clean root permalink
 $clean_post_rel = bk_post_url($post['id'], $post['title'], $post['slug']);
 $req_uri = $_SERVER['REQUEST_URI'] ?? '';
-if (strpos($req_uri, 'single.php') !== false) {
+$req_path = parse_url($req_uri, PHP_URL_PATH) ?? '';
+if (rtrim($req_path, '/') !== rtrim($clean_post_rel, '/')) {
     $extra_query = '';
     if (!empty($_GET['msg'])) {
         $extra_query = '?msg=' . urlencode($_GET['msg']);

@@ -100,9 +100,6 @@ Options -Indexes
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+category\.php\?id=([0-9]+) [NC]
     RewriteRule ^category\.php$ /category/%1? [R=301,L]
 
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+single\.php\?id=([0-9]+) [NC]
-    RewriteRule ^single\.php$ /post/%1? [R=301,L]
-
     # 1. Redirect direct .php requests to extensionless URLs (301 Permanent SEO Redirect)
     RewriteCond %{ENV:REDIRECT_STATUS} ^$
     RewriteCond %{REQUEST_METHOD} !POST
@@ -110,6 +107,7 @@ Options -Indexes
     RewriteCond %{REQUEST_URI} !^.*/sitemap-xml\.php
     RewriteCond %{REQUEST_URI} !^.*/sitemap-posts\.php
     RewriteCond %{REQUEST_URI} !^.*/rss\.php
+    RewriteCond %{REQUEST_URI} !^.*/single\.php
     RewriteCond %{REQUEST_URI} !^.*/admin/
     RewriteCond %{REQUEST_URI} !^.*/process\.php
     RewriteRule ^(.*)\.php$ /$1 [R=301,L]
@@ -119,7 +117,7 @@ Options -Indexes
     RewriteRule ^sitemap-posts\.xml$ sitemap-posts.php [L]
     RewriteRule ^(rss|feed)(\.xml)?$ rss.php [L]
 
-    # 3. Clean Blog Post Permalinks
+    # 3. Legacy Blog Post Permalinks (routed to single.php for 301 redirect to /<slug>)
     # /post/bk2lrq/my-article-title or /post/123/my-article-title
     RewriteRule ^post/([a-zA-Z0-9_-]+)(?:/([a-zA-Z0-9_-]*))?/?$ single.php?id=$1&slug=$2 [L,QSA]
     RewriteRule ^blog/([a-zA-Z0-9_-]+)(?:/([a-zA-Z0-9_-]*))?/?$ single.php?id=$1&slug=$2 [L,QSA]
@@ -138,6 +136,11 @@ Options -Indexes
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.php -f
     RewriteRule ^(.*)$ $1.php [L,QSA]
+
+    # 7. Root-level Clean Blog Post Permalinks (e.g. /my-article-title)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-zA-Z0-9_-]+)/?$ single.php?slug=$1 [L,QSA]
 </IfModule>
 
 # Custom On-Brand 404 Error Document

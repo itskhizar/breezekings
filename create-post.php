@@ -185,7 +185,7 @@ if (!$session->logged_in) {
                                     <!-- WordPress-style Clean Permalink Bar -->
                                     <div id="permalinkBox" class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
                                         <span class="font-semibold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-link text-crimson-600 text-xs"></i> Permalink:</span>
-                                        <span class="text-slate-400 font-mono">https://breezekings.com/post/</span>
+                                        <span class="text-slate-400 font-mono">https://breezekings.com/</span>
                                         <span id="slugDisplayWrapper" class="flex items-center gap-1 font-mono">
                                             <span id="slugPreview" class="text-crimson-600 font-semibold">(auto-generated from title)</span>
                                             <input type="text" name="slug" id="postSlug" class="hidden font-mono text-xs text-crimson-600 font-semibold bg-white border border-slate-300 rounded px-2 py-0.5 outline-none focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500 min-w-[200px]" placeholder="post-slug">
