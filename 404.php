@@ -1,5 +1,5 @@
 <?php 
-include 'include/classes/session.php'; 
+include_once 'include/classes/session.php'; 
 http_response_code(404);
 $site_url = bk_base_url();
 ?>

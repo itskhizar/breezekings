@@ -1,5 +1,5 @@
 <?php
-include 'include/classes/session.php';
+include_once 'include/classes/session.php';
 
 // Resolve post ID from numeric id or encoded_id or query string
 $post_id = 0;
@@ -56,8 +56,7 @@ if (!$post) {
 }
 
 if (!$post || $post['status'] !== 'Published') {
-    header("HTTP/1.1 301 Moved Permanently");
-    header("Location: /");
+    include '404.php';
     exit();
 }
 
@@ -860,8 +859,9 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                                 <div class="space-y-6">
                                     <?php
                                     $trending = $database->get_popular_posts(4);
-                                    mysqli_data_seek($trending, 1);
-                                    while($t = mysqli_fetch_assoc($trending)) {
+                                    if ($trending && mysqli_num_rows($trending) > 1) {
+                                        mysqli_data_seek($trending, 1);
+                                        while($t = mysqli_fetch_assoc($trending)) {
                                         $t_thumb = bk_thumb_url($t['featured_image']);
                                         $t_url = bk_post_url($t);
                                     ?>
@@ -878,7 +878,10 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                                             </div>
                                         </div>
                                     </a>
-                                    <?php } ?>
+                                        <?php
+                                        }
+                                    }
+                                    ?>
                                 </div>
                             </div>
 

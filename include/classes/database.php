@@ -495,11 +495,15 @@ class MySQLDB
       $post_id = (int) $post_id;
       if ($post_id <= 0) return false;
 
-      // 1. Increment cumulative views while preserving updated_at (avoids triggering MySQL ON UPDATE CURRENT_TIMESTAMP)
-      @mysqli_query($this->connection, "UPDATE `posts` SET `views` = `views` + 1, `updated_at` = `updated_at` WHERE `id` = $post_id");
+      try {
+         // 1. Increment cumulative views while preserving updated_at (avoids triggering MySQL ON UPDATE CURRENT_TIMESTAMP)
+         @mysqli_query($this->connection, "UPDATE `posts` SET `views` = `views` + 1, `updated_at` = `updated_at` WHERE `id` = $post_id");
 
-      // 2. Log daily view into post_views_log for accurate analytics tracking
-      return @mysqli_query($this->connection, "INSERT INTO `post_views_log` (`post_id`, `view_date`, `views_count`) VALUES ($post_id, CURDATE(), 1) ON DUPLICATE KEY UPDATE `views_count` = `views_count` + 1");
+         // 2. Log daily view into post_views_log for accurate analytics tracking
+         return @mysqli_query($this->connection, "INSERT INTO `post_views_log` (`post_id`, `view_date`, `views_count`) VALUES ($post_id, CURDATE(), 1) ON DUPLICATE KEY UPDATE `views_count` = `views_count` + 1");
+      } catch (\Throwable $e) {
+         return false;
+      }
    }
 
    /* ---------- Category Methods ---------- */
