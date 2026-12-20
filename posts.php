@@ -60,17 +60,17 @@ $total_results = $result ? mysqli_num_rows($result) : 0;
         body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden text-slate-800 antialiased">
+<body class="flex h-[100dvh] overflow-hidden text-slate-800 antialiased">
 
     <?php include 'include/admin_sidebar.php'; ?>
     
     <!-- Main Wrapper -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         
         <?php include 'include/admin_header.php'; ?>
 
         <!-- Main Content -->
-        <main class="flex-1 overflow-y-auto p-6 lg:p-8 flex flex-col">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 flex flex-col">
             <div class="max-w-[1400px] mx-auto w-full">
                 
                 <!-- Page Header & Actions -->
@@ -256,7 +256,7 @@ $total_results = $result ? mysqli_num_rows($result) : 0;
                                                 <img src="<?php echo $featured_image; ?>" alt="Thumbnail" class="w-14 h-11 rounded-lg object-cover border border-slate-100 shadow-sm" onerror="this.src='images/blog-default.svg'">
                                                 <?php 
                                                 $is_f = !empty($row['is_featured']);
-                                                $star_title = $is_f ? 'Featured post (Hero section) â€” click to unfeature' : 'Click to make this the Featured Hero post';
+                                                $star_title = $is_f ? 'Featured post (Hero section) Ã¢â‚¬â€ click to unfeature' : 'Click to make this the Featured Hero post';
                                                 $star_class = $is_f ? 'bg-amber-400 text-white shadow ring-2 ring-white' : 'bg-slate-200/80 text-slate-400 hover:bg-amber-400 hover:text-white';
                                                 ?>
                                                 <a href="posts.php?toggle_featured=<?php echo $row['id']; ?>" class="absolute -top-2 -right-2 w-5 h-5 <?php echo $star_class; ?> rounded-full flex items-center justify-center text-[8px] transition-all cursor-pointer z-10" title="<?php echo $star_title; ?>">

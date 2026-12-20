@@ -13,7 +13,7 @@
     </style>
     
     <!-- Logo Area -->
-    <div class="h-20 flex items-center px-6 border-b border-white/10 shrink-0">
+    <div class="h-20 flex items-center justify-between px-6 border-b border-white/10 shrink-0">
         <a href="dashboard.php" class="flex items-center gap-3">
             <svg class="w-9 h-9 flex-shrink-0 shadow-md rounded-lg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Breezekings Logo">
                 <rect width="44" height="44" rx="10" fill="#0d1f3b"/>
@@ -25,6 +25,9 @@
                 <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Admin Portal</p>
             </div>
         </a>
+        <button type="button" id="sidebarCloseBtn" class="lg:hidden text-slate-400 hover:text-white p-1.5 rounded-lg" aria-label="Close sidebar">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
     </div>
 
     <!-- Navigation -->
@@ -80,9 +83,17 @@
                 </a>
             </li>
             <li>
-                <a href="/sitemap.xml" target="_blank" class="sidebar-link text-slate-300 flex items-center justify-between px-6 py-3 text-sm font-medium group">
+                <a href="/sitemap-index.xml" target="_blank" class="sidebar-link text-slate-300 flex items-center justify-between px-6 py-3 text-sm font-medium group">
                     <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-sitemap text-slate-400 w-5 group-hover:text-crimson-400"></i> XML Sitemap
+                        <i class="fa-solid fa-sitemap text-slate-400 w-5 group-hover:text-crimson-400"></i> XML Sitemap Index
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-white"></i>
+                </a>
+            </li>
+            <li>
+                <a href="/llms.txt" target="_blank" class="sidebar-link text-slate-300 flex items-center justify-between px-6 py-3 text-sm font-medium group">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-robot text-slate-400 w-5 group-hover:text-crimson-400"></i> AI / GEO (llms.txt)
                     </span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-white"></i>
                 </a>

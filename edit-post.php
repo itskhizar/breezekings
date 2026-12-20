@@ -76,17 +76,17 @@ if ($session->userlevel < 1 && !$is_author) {
         .editor-content img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1.5rem auto; display: block; }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden text-slate-800 antialiased">
+<body class="flex h-[100dvh] overflow-hidden text-slate-800 antialiased">
 
     <?php include 'include/admin_sidebar.php'; ?>
     
     <!-- Main Wrapper -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         
         <?php include 'include/admin_header.php'; ?>
 
         <!-- Main Content Scrollable -->
-        <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8">
             <div class="max-w-[1400px] mx-auto">
                 
                 <!-- Page Header & Actions -->
@@ -494,7 +494,7 @@ if ($session->userlevel < 1 && !$is_author) {
     </div>
 
     <script>
-        // â”€â”€ Double-submission prevention â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Double-submission prevention Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         let _isSubmitting = false;
         const _TOKEN_KEY  = 'bk_submit_token_edit_<?php echo $id; ?>';
 
@@ -511,7 +511,7 @@ if ($session->userlevel < 1 && !$is_author) {
             try { sessionStorage.setItem(_TOKEN_KEY, tok); } catch(e) {}
         })();
 
-        // â”€â”€ Form submission helper (Syncs Visual & HTML modes) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Form submission helper (Syncs Visual & HTML modes) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         function submitPost() {
             if (_isSubmitting) return;
 
@@ -548,7 +548,7 @@ if ($session->userlevel < 1 && !$is_author) {
             document.getElementById('postForm').submit();
         }
 
-        // â”€â”€ Keyboard shortcuts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Keyboard shortcuts Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         document.addEventListener('keydown', function(e) {
             if ((e.ctrlKey || e.metaKey) && e.key === 's') {
                 e.preventDefault();
@@ -560,7 +560,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         });
 
-        // â”€â”€ Slugify & Permalink Management (WordPress-style) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Slugify & Permalink Management (WordPress-style) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         function slugify(text) {
             return text.toString().toLowerCase().trim()
                 .normalize('NFD')
@@ -669,7 +669,7 @@ if ($session->userlevel < 1 && !$is_author) {
             });
         }
 
-        // â”€â”€ Image Preview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Image Preview Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         function previewImage(input) {
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
@@ -682,7 +682,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         }
 
-        // â”€â”€ Tag System (WordPress-Style Seamless Tagging) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Tag System (WordPress-Style Seamless Tagging) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         const tagContainer = document.getElementById('tagContainer');
         const tagInput     = document.getElementById('tagInput');
         const hiddenTags   = document.getElementById('hiddenTags');
@@ -806,7 +806,7 @@ if ($session->userlevel < 1 && !$is_author) {
 
         updateTags(false);
 
-        // â”€â”€ Editor Formatting Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Editor Formatting Helpers Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         const editor = document.getElementById('editor');
         const rawHtmlEditor = document.getElementById('rawHtmlEditor');
         const editorToolbar = document.getElementById('editorToolbar');
@@ -855,7 +855,7 @@ if ($session->userlevel < 1 && !$is_author) {
             });
         }
 
-        // Clean & sanitize pasted content â€” handles both rich text and raw HTML source directly in Visual mode!
+        // Clean & sanitize pasted content Ã¢â‚¬â€ handles both rich text and raw HTML source directly in Visual mode!
         editor.addEventListener('paste', function(e) {
             const plainText = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
             const html      = e.clipboardData ? e.clipboardData.getData('text/html')  : '';
@@ -896,7 +896,7 @@ if ($session->userlevel < 1 && !$is_author) {
                         document.execCommand('insertHTML', false, cleanHtml);
                     }
 
-                    showEditorToast('âœ¨ HTML formatted and rendered directly in Visual view! Toolbar is ready.', 'green');
+                    showEditorToast('Ã¢Å“Â¨ HTML formatted and rendered directly in Visual view! Toolbar is ready.', 'green');
                     updateWordCount();
                     return;
                 } catch(err) {
@@ -933,7 +933,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         });
 
-        // â”€â”€ Editor Toast Notification â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Editor Toast Notification Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         function showEditorToast(message, type) {
             const existing = document.getElementById('editorToast');
             if (existing) existing.remove();
@@ -1025,7 +1025,7 @@ if ($session->userlevel < 1 && !$is_author) {
             updateWordCount();
         }
 
-        // â”€â”€ Link Insertion / Editing Logic (Guest Posting Core) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Link Insertion / Editing Logic (Guest Posting Core) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         const linkModal          = document.getElementById('linkModal');
         const linkModalTitle     = document.getElementById('linkModalTitle');
         const linkUrlInput       = document.getElementById('linkUrlInput');
@@ -1268,7 +1268,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         });
 
-        // â”€â”€ Toggle Raw HTML Mode â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Toggle Raw HTML Mode Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         function toggleHtmlMode() {
             isHtmlMode = !isHtmlMode;
             const htmlModeBtn = document.getElementById('htmlModeBtn');
@@ -1303,7 +1303,7 @@ if ($session->userlevel < 1 && !$is_author) {
             updateWordCount();
         });
 
-        // â”€â”€ Word Count & SEO Warning â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Word Count & SEO Warning Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         const wordCountDisplay   = document.getElementById('wordCount');
         const linkCountDisplay   = document.getElementById('linkCount');
         const headingCountDisplay= document.getElementById('headingCount');
@@ -1328,15 +1328,15 @@ if ($session->userlevel < 1 && !$is_author) {
             if (words === 0) {
                 seoWarning.style.opacity = '0';
             } else if (words < 300) {
-                seoWarning.innerText   = 'âš  Too short for SEO (min 300 words)';
+                seoWarning.innerText   = 'Ã¢Å¡Â  Too short for SEO (min 300 words)';
                 seoWarning.className   = 'text-amber-500 font-medium transition-all';
                 seoWarning.style.opacity = '1';
             } else if (words < 800) {
-                seoWarning.innerText   = 'âœ“ Good â€” 800+ words recommended for guest posts';
+                seoWarning.innerText   = 'Ã¢Å“â€œ Good Ã¢â‚¬â€ 800+ words recommended for guest posts';
                 seoWarning.className   = 'text-blue-500 font-medium transition-all';
                 seoWarning.style.opacity = '1';
             } else {
-                seoWarning.innerText   = 'âœ“ Excellent length for SEO!';
+                seoWarning.innerText   = 'Ã¢Å“â€œ Excellent length for SEO!';
                 seoWarning.className   = 'text-emerald-500 font-medium transition-all';
                 seoWarning.style.opacity = '1';
             }
@@ -1345,7 +1345,7 @@ if ($session->userlevel < 1 && !$is_author) {
         editor.addEventListener('input', updateWordCount);
         updateWordCount();
 
-        // â”€â”€ Validation / Draft Fallback â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Validation / Draft Fallback Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
         const postForm       = document.getElementById('postForm');
         const postStatus     = document.getElementById('postStatus');
         const statusNote     = document.getElementById('statusNote');
@@ -1381,13 +1381,13 @@ if ($session->userlevel < 1 && !$is_author) {
 
         checkMandatoryFields();
 
-        // â”€â”€ Auto-update slug preview when title changes (edit mode keeps existing slug by default) â”€â”€
+        // Ã¢â€â‚¬Ã¢â€â‚¬ Auto-update slug preview when title changes (edit mode keeps existing slug by default) Ã¢â€â‚¬Ã¢â€â‚¬
         if (postTitle) {
             postTitle.addEventListener('input', function() {
                 // Only auto-update if user hasn't customised the slug
                 const currentSlug = postSlug ? postSlug.value.trim() : '';
                 const slugFromTitle = slugify(this.value);
-                // In edit mode we don't auto-override existing slugs â€” just update preview display
+                // In edit mode we don't auto-override existing slugs Ã¢â‚¬â€ just update preview display
                 updateSlugDisplay();
             });
         }

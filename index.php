@@ -294,9 +294,11 @@ foreach ($home_faqs as $fq) {
         @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         .marquee-track { display: inline-flex; white-space: nowrap; animation: ticker-scroll 38s linear infinite; }
         .marquee-track:hover { animation-play-state: paused; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-crimson-500 selection:text-white">
+<body class="text-slate-800 antialiased selection:bg-crimson-500 selection:text-white overflow-x-hidden">
 
     <?php include 'include/frontend_header.php'; ?>
 
@@ -324,10 +326,10 @@ foreach ($home_faqs as $fq) {
 
     <main id="main-content" class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
 
-        <!-- ── TOPIC HUB BAR (Fast Navigation + Googlebot Topical Signals) ── -->
-        <nav aria-label="Browse categories" class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-            <div class="flex flex-wrap items-center gap-2">
-                <a href="/" class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors <?php echo !$search_q ? 'bg-navy-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-navy-900'; ?>">
+        <!-- ── TOPIC HUB BAR (Swipeable on Mobile + Googlebot Topical Signals) ── -->
+        <nav aria-label="Browse categories" class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 flex-nowrap sm:flex-wrap">
+                <a href="/" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors <?php echo !$search_q ? 'bg-navy-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-navy-900'; ?>">
                     All Stories
                 </a>
                 <?php foreach ($categories_list as $cat):
@@ -335,7 +337,7 @@ foreach ($home_faqs as $fq) {
                     $c_name  = htmlspecialchars($cat['category']);
                     $c_count = (int)$cat['post_count'];
                 ?>
-                    <a href="<?php echo $c_url; ?>" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 transition-colors flex items-center gap-1.5">
+                    <a href="<?php echo $c_url; ?>" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-crimson-600 hover:text-white hover:border-crimson-600 transition-colors flex items-center gap-1.5">
                         <span><?php echo $c_name; ?></span>
                         <span class="text-[10px] opacity-65"><?php echo $c_count; ?></span>
                     </a>

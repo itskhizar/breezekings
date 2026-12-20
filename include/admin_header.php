@@ -67,16 +67,18 @@
     document.body.appendChild(overlay);
 
     if (sidebarToggle && sidebar) {
+        const closeSidebar = () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        };
         sidebarToggle.addEventListener('click', (e) => {
             e.stopPropagation();
             sidebar.classList.toggle('-translate-x-full');
             overlay.classList.toggle('hidden');
         });
-
-        overlay.addEventListener('click', () => {
-            sidebar.classList.add('-translate-x-full');
-            overlay.classList.add('hidden');
-        });
+        overlay.addEventListener('click', closeSidebar);
+        const closeBtn = document.getElementById('sidebarCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
     }
 
     // Toggle User Dropdown

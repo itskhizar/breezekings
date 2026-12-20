@@ -650,13 +650,13 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                     <div class="mt-10 pt-8 border-t border-slate-200">
                         <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Share this article</p>
                         <div class="flex flex-wrap gap-2">
-                            <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode($canonical_url); ?>&text=<?php echo urlencode($post_title); ?>&via=breezekings" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-twitter" aria-label="Share on X/Twitter">
+                            <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode($canonical_url); ?>&text=<?php echo urlencode($post_title); ?>&via=breezekings" target="_blank" rel="nofollow noopener noreferrer" class="share-btn share-btn-twitter" aria-label="Share on X/Twitter">
                                 <i class="fa-brands fa-x-twitter"></i> X / Twitter
                             </a>
-                            <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode($canonical_url); ?>" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-facebook" aria-label="Share on Facebook">
+                            <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode($canonical_url); ?>" target="_blank" rel="nofollow noopener noreferrer" class="share-btn share-btn-facebook" aria-label="Share on Facebook">
                                 <i class="fa-brands fa-facebook-f"></i> Facebook
                             </a>
-                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode($canonical_url); ?>" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-linkedin" aria-label="Share on LinkedIn">
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode($canonical_url); ?>" target="_blank" rel="nofollow noopener noreferrer" class="share-btn share-btn-linkedin" aria-label="Share on LinkedIn">
                                 <i class="fa-brands fa-linkedin-in"></i> LinkedIn
                             </a>
                             <button onclick="copyArticleUrl()" class="share-btn share-btn-copy" id="copyUrlBtn" aria-label="Copy article link">

@@ -276,6 +276,50 @@ if (!function_exists('bk_render_content')) {
             $clean = '<p>' . preg_replace('/\n\s*\n/', '</p><p>', nl2br($clean)) . '</p>';
         }
 
+        // Enforce rel="nofollow noopener noreferrer" & target="_blank" on ALL external outbound links
+        // (Internal breezekings.com & relative links remain dofollow for full internal SEO crawlability)
+        $clean = preg_replace_callback('/<a\b([^>]*)>/i', function ($m) {
+            $attrs = $m[1];
+            if (!preg_match('/href\s*=\s*["\']([^"\']+)["\']/i', $attrs, $hm)) {
+                return $m[0];
+            }
+            $href = trim($hm[1]);
+            // Skip relative, anchor, mailto, tel, javascript, and same-domain breezekings.com links
+            if (
+                $href === '' ||
+                $href[0] === '/' && (strlen($href) < 2 || $href[1] !== '/') ||
+                $href[0] === '#' ||
+                preg_match('/^(mailto:|tel:|javascript:)/i', $href)
+            ) {
+                return $m[0];
+            }
+            $host = parse_url(strpos($href, '//') === 0 ? 'https:' . $href : $href, PHP_URL_HOST);
+            if (empty($host) || preg_match('/(^|\.)breezekings\.com$/i', $host) || preg_match('/^(localhost|127\.0\.0\.1)$/i', $host)) {
+                return $m[0];
+            }
+
+            // Ensure rel includes nofollow noopener noreferrer
+            if (preg_match('/\brel\s*=\s*["\']([^"\']*)["\']/i', $attrs, $rm)) {
+                $existing = preg_split('/\s+/', trim($rm[1]), -1, PREG_SPLIT_NO_EMPTY);
+                foreach (['nofollow', 'noopener', 'noreferrer'] as $tok) {
+                    if (!in_array($tok, $existing, true)) {
+                        $existing[] = $tok;
+                    }
+                }
+                $new_rel = implode(' ', $existing);
+                $attrs = preg_replace('/\brel\s*=\s*["\'][^"\']*["\']/i', 'rel="' . $new_rel . '"', $attrs, 1);
+            } else {
+                $attrs .= ' rel="nofollow noopener noreferrer"';
+            }
+
+            // Ensure target="_blank"
+            if (!preg_match('/\btarget\s*=/i', $attrs)) {
+                $attrs .= ' target="_blank"';
+            }
+
+            return '<a' . $attrs . '>';
+        }, $clean);
+
         return $clean;
     }
 }

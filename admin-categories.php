@@ -76,17 +76,17 @@ if (isset($_GET['del_cat'])) {
         .sidebar-link.active { background-color: rgba(255, 255, 255, 0.08); border-left: 3px solid #0d6efd; }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden text-slate-800 antialiased">
+<body class="flex h-[100dvh] overflow-hidden text-slate-800 antialiased">
 
     <?php include 'include/admin_sidebar.php'; ?>
     
     <!-- Main Wrapper -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         
         <?php include 'include/admin_header.php'; ?>
 
         <!-- Main Content -->
-        <main class="flex-1 overflow-y-auto p-6 lg:p-8 flex flex-col">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 flex flex-col">
             <div class="max-w-[1400px] mx-auto w-full">
                 
                 <!-- Page Header -->

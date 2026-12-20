@@ -108,7 +108,7 @@ $canonical_url = $site_url . '/cookie-policy';
                 </p>
                 <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg text-sm text-blue-900 space-y-2">
                     <p class="font-semibold">How Google uses data when you use our partner sites:</p>
-                    <p>To learn more about Google's data privacy practices, visit: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="underline font-bold hover:text-blue-800">https://policies.google.com/technologies/partner-sites</a></p>
+                    <p>To learn more about Google's data privacy practices, visit: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="nofollow noopener noreferrer" class="underline font-bold hover:text-blue-800">https://policies.google.com/technologies/partner-sites</a></p>
                 </div>
             </section>
 
@@ -119,10 +119,10 @@ $canonical_url = $site_url . '/cookie-policy';
                 </p>
                 <ul class="list-disc pl-6 space-y-2 text-sm text-slate-600">
                     <li>
-                        <strong>Google Personalized Ads Opt-Out:</strong> You may opt out of personalized advertising by visiting Google's Ads Settings at: <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-crimson-600 font-bold hover:underline">https://adssettings.google.com</a>.
+                        <strong>Google Personalized Ads Opt-Out:</strong> You may opt out of personalized advertising by visiting Google's Ads Settings at: <a href="https://adssettings.google.com" target="_blank" rel="nofollow noopener noreferrer" class="text-crimson-600 font-bold hover:underline">https://adssettings.google.com</a>.
                     </li>
                     <li>
-                        <strong>Industry Opt-Out Portals:</strong> You can opt out of interest-based advertising from participating third-party networks via the Digital Advertising Alliance (<a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-crimson-600 font-bold hover:underline">www.aboutads.info/choices</a>) or the European Interactive Digital Advertising Alliance (<a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer" class="text-crimson-600 font-bold hover:underline">www.youronlinechoices.com</a>).
+                        <strong>Industry Opt-Out Portals:</strong> You can opt out of interest-based advertising from participating third-party networks via the Digital Advertising Alliance (<a href="https://www.aboutads.info/choices/" target="_blank" rel="nofollow noopener noreferrer" class="text-crimson-600 font-bold hover:underline">www.aboutads.info/choices</a>) or the European Interactive Digital Advertising Alliance (<a href="https://www.youronlinechoices.com/" target="_blank" rel="nofollow noopener noreferrer" class="text-crimson-600 font-bold hover:underline">www.youronlinechoices.com</a>).
                     </li>
                     <li>
                         <strong>Browser Controls:</strong> Most web browsers allow you to manage or delete cookies directly through their settings (Chrome, Safari, Firefox, Edge). Please note that disabling essential cookies may impact certain functionality of our website.

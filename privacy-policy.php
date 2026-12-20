@@ -87,10 +87,10 @@ $cur_url_pp  = $site_url_pp . '/privacy-policy';
                         Google's use of advertising cookies enables it and its certified partners to serve targeted ads based on your visit to our Site and other destinations across the web.
                     </p>
                     <div class="pt-2 flex flex-wrap gap-4">
-                        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-navy-900 text-white font-bold px-4 py-2 rounded-lg text-xs hover:bg-navy-950 transition-colors">
+                        <a href="https://adssettings.google.com" target="_blank" rel="nofollow noopener noreferrer" class="inline-flex items-center gap-1.5 bg-navy-900 text-white font-bold px-4 py-2 rounded-lg text-xs hover:bg-navy-950 transition-colors">
                             <i class="fa-solid fa-gear text-xs"></i> Google Ads Settings (Opt Out)
                         </a>
-                        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-lg text-xs hover:bg-slate-300 transition-colors">
+                        <a href="https://www.aboutads.info/choices/" target="_blank" rel="nofollow noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-lg text-xs hover:bg-slate-300 transition-colors">
                             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> AboutAds.info Choices
                         </a>
                     </div>

@@ -33,17 +33,17 @@ if (!$session->logged_in) {
         .stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(11, 31, 58, 0.08); }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden text-slate-800 antialiased">
+<body class="flex h-[100dvh] overflow-hidden text-slate-800 antialiased">
 
     <?php include 'include/admin_sidebar.php'; ?>
 
     <!-- Main Wrapper -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         
         <?php include 'include/admin_header.php'; ?>
 
         <!-- Main Content Scrollable Area -->
-        <main class="flex-1 overflow-y-auto p-6 lg:p-8 flex flex-col">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 flex flex-col scroll-smooth">
             <div class="max-w-[1400px] mx-auto w-full">
                 
                 <!-- Page Header & Live Link -->
@@ -53,7 +53,7 @@ if (!$session->logged_in) {
                             <span>BREEZEKINGS</span> <span class="text-slate-300">/</span> <span class="text-crimson-600 font-semibold">MANAGEMENT SUITE</span>
                         </div>
                         <h2 class="text-2xl lg:text-3xl font-extrabold text-[#0B1F3A] tracking-tight">
-                            Welcome back, <?php echo htmlspecialchars(!empty($session->userinfo['display_name']) ? $session->userinfo['display_name'] : $session->username); ?> <span class="text-xl">ðŸ‘‹</span>
+                            Welcome back, <?php echo htmlspecialchars(!empty($session->userinfo['display_name']) ? $session->userinfo['display_name'] : $session->username); ?>
                         </h2>
                         <p class="text-xs lg:text-sm text-slate-500 mt-0.5">Platform overview, article performance and content pipeline status.</p>
                     </div>
