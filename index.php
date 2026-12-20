@@ -1,9 +1,9 @@
 <?php
 include 'include/classes/session.php';
-$conn = mysqli_connect(DB_SERVER, DB_USER, DB_PASS, DB_NAME);
+$conn = $database->connection;
 
 if (!$conn) {
-    die("Database connection failed: " . mysqli_connect_error());
+    die("Database connection failed.");
 }
 
 // ── SEO: gather data before output ──────────────────────────────────────────
@@ -27,8 +27,10 @@ $search_q  = isset($_GET['q']) ? trim(htmlspecialchars($_GET['q'])) : '';
     <meta name="description" content="<?php echo $meta_description; ?>">
     <meta name="keywords" content="breezekings, blog, technology, culture, business, lifestyle, articles">
     <meta name="author" content="Breezekings Editorial">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" content="<?php echo $search_q ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'; ?>">
     <link rel="canonical" href="<?php echo $current_url; ?>">
+    <link rel="alternate" hreflang="en" href="<?php echo $current_url; ?>">
+    <link rel="alternate" hreflang="x-default" href="<?php echo $current_url; ?>">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
     <link rel="shortcut icon" href="/images/breezekings-icon-red.svg">
@@ -387,7 +389,7 @@ $search_q  = isset($_GET['q']) ? trim(htmlspecialchars($_GET['q'])) : '';
                                 <!-- Image -->
                                 <img src="<?php echo $hero_thumb; ?>" alt="<?php echo $hero_title; ?>" itemprop="image"
                                     class="absolute inset-0 w-full h-full object-cover" width="900" height="530"
-                                    loading="eager" fetchpriority="high" onerror="this.src='/images/blog-default.jpg'">
+                                    loading="eager" fetchpriority="high" onerror="this.src='/images/blog-default.svg'">
 
                                 <!-- Gradient overlay -->
                                 <div class="absolute inset-0 hero-overlay"></div>
@@ -512,7 +514,7 @@ $search_q  = isset($_GET['q']) ? trim(htmlspecialchars($_GET['q'])) : '';
                                     class="block h-48 card-img-wrap flex-shrink-0" itemprop="url" tabindex="-1"
                                     aria-hidden="true">
                                     <img src="<?php echo $thumb; ?>" alt="<?php echo $post_title; ?>" itemprop="image"
-                                        class="w-full h-full object-cover" width="500" height="300" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                                        class="w-full h-full object-cover" width="500" height="300" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                                 </a>
 
                                 <!-- Card body -->
@@ -626,7 +628,7 @@ $search_q  = isset($_GET['q']) ? trim(htmlspecialchars($_GET['q'])) : '';
                                 aria-label="<?php echo $tr_title; ?>">
                                 <img src="<?php echo $tr_thumb; ?>" alt="<?php echo $tr_title; ?>"
                                     class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500"
-                                    width="380" height="176" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                                    width="380" height="176" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/60 to-transparent">
                                 </div>
                                 <div class="absolute bottom-4 left-4 right-4">
@@ -703,7 +705,7 @@ $search_q  = isset($_GET['q']) ? trim(htmlspecialchars($_GET['q'])) : '';
                                         class="w-[68px] h-[52px] shrink-0 rounded-lg overflow-hidden border border-slate-100 card-img-wrap block"
                                         tabindex="-1" aria-hidden="true">
                                         <img src="<?php echo $t_thumb; ?>" alt="<?php echo $t_title; ?>"
-                                            class="w-full h-full object-cover" width="68" height="52" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                                            class="w-full h-full object-cover" width="68" height="52" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                                     </a>
                                     <!-- Text -->
                                     <div class="flex-1 min-w-0">

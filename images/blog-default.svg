@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#152C4E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="618" width="1200" height="12" fill="#C8102E"/>
+  <g transform="translate(520,210)">
+    <rect width="160" height="160" rx="34" fill="#FFFFFF"/>
+    <rect x="48" y="32" width="21" height="96" rx="5" fill="#0B1F3A"/>
+    <path d="M69,32 H96 L106,42 Q110,46 110,56 Q110,78 86,78 H69 Z" fill="#0B1F3A"/>
+    <path d="M74,88 L120,43" stroke="#C8102E" stroke-width="18" stroke-linecap="square" fill="none"/>
+    <path d="M74,94 L120,142" stroke="#C8102E" stroke-width="18" stroke-linecap="square" fill="none"/>
+  </g>
+  <text x="600" y="440" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Breeze<tspan fill="#C8102E">kings</tspan></text>
+  <text x="600" y="485" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#94A3B8">Technology, Business, Health, Lifestyle &amp; News</text>
+</svg>

@@ -19,8 +19,12 @@ class MySQLDB
 
       $this->num_members = -1;
 
-      // Ensure essential blogging tables exist
-      $this->ensureSchema();
+      // Ensure essential blogging tables exist (run once per environment, not on every page load)
+      $schema_flag = sys_get_temp_dir() . '/bk_schema_v2_' . md5(DB_SERVER . '_' . DB_NAME) . '.lock';
+      if (!file_exists($schema_flag)) {
+         $this->ensureSchema();
+         @file_put_contents($schema_flag, (string)time());
+      }
 
       if (TRACK_VISITORS) {
          $this->calcNumActiveUsers();

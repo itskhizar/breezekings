@@ -1,7 +1,7 @@
 <?php 
 include 'include/classes/session.php'; 
 $site_url_tos = bk_base_url();
-$cur_url_tos  = $site_url_tos . '/termsofservices';
+$cur_url_tos  = $site_url_tos . '/terms-and-conditions';
 ?>
 <!DOCTYPE html>
 <html lang="en">

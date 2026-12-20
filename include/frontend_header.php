@@ -4,46 +4,6 @@ $_site_url = bk_base_url();
 $contact_email = "azamwaseem44@gmail.com";
 ?>
 
-<!-- Favicon & Feed -->
-<link rel="icon" type="image/svg+xml" href="<?php echo $_site_url; ?>/images/breezekings-icon-red.svg">
-<link rel="shortcut icon" href="<?php echo $_site_url; ?>/images/breezekings-icon-red.svg">
-<link rel="alternate" type="application/rss+xml" title="Breezekings RSS Feed" href="<?php echo $_site_url; ?>/rss.xml">
-<meta name="theme-color" content="#0B1F3A">
-
-<!-- Tailwind CDN fallback ensure available on all pages -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                    serif: ['Playfair Display', 'serif'],
-                    mono: ['DM Mono', 'monospace'],
-                },
-                colors: {
-                    navy: {
-                        800: '#1e2336',
-                        900: '#151928',
-                        950: '#0B1F3A',
-                    },
-                    crimson: {
-                        500: '#e12b38',
-                        600: '#C8102E',
-                        700: '#a31a23',
-                    }
-                }
-            }
-        }
-    }
-</script>
-
-<!-- Google Fonts & Font Awesome -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
 <style>
     :root {
         --bk-navy:   #0B1F3A;

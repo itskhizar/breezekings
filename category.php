@@ -58,11 +58,13 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary SEO Meta Tags -->
-    <title><?php echo htmlspecialchars($category_name); ?> Articles | Breezekings</title>
-    <meta name="title" content="<?php echo htmlspecialchars($category_name); ?> Articles | Breezekings">
+    <title><?php echo htmlspecialchars($category_name); ?> Guides, News &amp; Articles | Breezekings</title>
+    <meta name="title" content="<?php echo htmlspecialchars($category_name); ?> Guides, News &amp; Articles | Breezekings">
     <meta name="description" content="<?php echo $cat_meta_desc; ?>">
     <meta name="robots" content="<?php echo $num_articles > 0 ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow'; ?>">
     <link rel="canonical" href="<?php echo $canonical_cat; ?>">
+    <link rel="alternate" hreflang="en" href="<?php echo $canonical_cat; ?>">
+    <link rel="alternate" hreflang="x-default" href="<?php echo $canonical_cat; ?>">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -239,7 +241,7 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
                         ?>
                         <article class="bg-white rounded-sm shadow-sm overflow-hidden group flex flex-col" itemscope itemtype="https://schema.org/BlogPosting">
                             <a href="<?php echo $post_url; ?>" class="block h-56 overflow-hidden relative" itemprop="url">
-                                <img src="<?php echo $thumbnail; ?>" alt="<?php echo htmlspecialchars($post['title']); ?>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" itemprop="image" onerror="this.src='/images/blog-default.jpg'">
+                                <img src="<?php echo $thumbnail; ?>" alt="<?php echo htmlspecialchars($post['title']); ?>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" itemprop="image" onerror="this.src='/images/blog-default.svg'">
                             </a>
                             <div class="p-6 flex-1 flex flex-col">
                                 <div class="flex items-center flex-wrap gap-2.5 mb-3">
@@ -294,7 +296,7 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
                                 <i class="fa-solid fa-fire-flame-curved text-white/50 text-xs"></i>
                             </div>
                             <a href="<?php echo $tr_url; ?>" class="block relative h-48">
-                                <img src="<?php echo $tr_thumb; ?>" alt="<?php echo htmlspecialchars($tr['title']); ?>" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                                <img src="<?php echo $tr_thumb; ?>" alt="<?php echo htmlspecialchars($tr['title']); ?>" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-navy-950 to-transparent"></div>
                                 <div class="absolute bottom-4 left-4 right-4">
                                     <h4 class="text-lg font-serif font-bold text-white leading-tight group-hover:text-crimson-400 transition-colors"><?php echo htmlspecialchars($tr['title']); ?></h4>
@@ -340,7 +342,7 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
                                     ?>
                                     <a href="<?php echo $t_url; ?>" class="flex gap-4 group">
                                         <div class="w-20 h-16 shrink-0 rounded-lg overflow-hidden border border-slate-200">
-                                            <img src="<?php echo $t_thumb; ?>" alt="<?php echo htmlspecialchars($t['title']); ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                                            <img src="<?php echo $t_thumb; ?>" alt="<?php echo htmlspecialchars($t['title']); ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                                         </div>
                                         <div>
                                             <h4 class="text-xs font-serif font-bold text-navy-900 leading-snug group-hover:text-crimson-600 transition-colors line-clamp-2"><?php echo htmlspecialchars($t['title']); ?></h4>

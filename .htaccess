@@ -48,15 +48,15 @@ Options -Indexes
     AddOutputFilterByType DEFLATE image/svg+xml
 </IfModule>
 
-# Browser Caching / Leverage Browser Caching
+# Browser Caching (never cache dynamic HTML/PHP; cache static assets long-term)
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresDefault "access plus 1 month"
-    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType text/html "access plus 0 seconds"
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType text/javascript "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType application/json "access plus 1 hour"
+    ExpiresByType application/json "access plus 0 seconds"
     ExpiresByType application/xml "access plus 1 hour"
     ExpiresByType application/rss+xml "access plus 1 hour"
     ExpiresByType image/svg+xml "access plus 1 year"
@@ -73,7 +73,23 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # ── 410 Gone: Old WordPress paths (leftover from previous WP install) ──
+    # ── 1. Canonical Host & HTTPS Enforcement (proxy-safe, skip localhost) ──
+    # Redirect www -> non-www
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://breezekings.com%{REQUEST_URI} [R=301,L]
+
+    # Redirect HTTP -> HTTPS (safe behind Cloudflare / cPanel SSL proxy)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://breezekings.com%{REQUEST_URI} [R=301,L]
+
+    # ── 2. Strip trailing slashes on non-directories (fixes /about/ -> 500 error) ──
+    RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+    # ── 3. 410 Gone: Old WordPress paths ──
     RewriteRule ^wp-admin(/.*)?$ - [G,L]
     RewriteRule ^wp-login\.php$ - [G,L]
     RewriteRule ^wp-signup\.php$ - [G,L]
@@ -83,9 +99,8 @@ Options -Indexes
     RewriteRule ^wp-config\.php$ - [G,L]
     RewriteRule ^xmlrpc\.php$ - [G,L]
     RewriteRule ^typography(/.*)?$ - [G,L]
-    RewriteRule ^feed/$ - [G,L]
 
-    # ── 410 Gone: Removed categories (Education, Home Improvement, Travel) ──
+    # ── 4. 410 Gone: Removed categories (Education, Home Improvement, Travel) ──
     RewriteCond %{QUERY_STRING} ^slug=education$ [NC]
     RewriteRule ^category/.*$ - [G,L]
     RewriteCond %{QUERY_STRING} ^slug=home[-_]?improvement$ [NC]
@@ -96,51 +111,67 @@ Options -Indexes
     RewriteRule ^category/[0-9]+/home-improvement/?$ - [G,L]
     RewriteRule ^category/[0-9]+/travel/?$ - [G,L]
 
-    # Legacy query URL 301 Permanent Redirects (/category.php?id=X -> /category/X)
+    # ── 5. 410 Gone: Removed Filenod Academy folders & exact legacy .php scripts ──
+    # (Scoped to exact legacy folders/filenames so real blog slugs like /save-money-tips are NEVER blocked)
+    RewriteRule ^(assets|assetss|concept|courses|expences|requirements|scratch)(/.*)?$ - [G,L]
+    RewriteRule ^(add-|delete-|export-|numberof|fetch_|debug_|fix_|test_|verify_|run_|cleanup_|update_|save_|oldstudent|oldtasks|old_timetable|ajax-live-|ajax-load-|ajax-search-).*\.php$ - [G,L]
+    RewriteRule ^(admission|admission-details|call-log|career|career-details|class-details|course-detail|course-details|courses|dashboardteacher|enquiry-details|excercise-details|fees-details|freelancing-program|internship-program|joinascareer|mentorship-program|profile|programs|returned-students|sample|session-details|signup|structured-program|student-detail-admin|student-details|student_status|timetable|turned-students|view-attendance-hours|visitor-details)(\.php)?$ - [G,L]
+
+    # ── 6. Canonical 301 Redirects ──
+    # /index.php or /index -> /
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+index(\.php)?[\s?] [NC]
+    RewriteRule ^index(\.php)?$ / [R=301,L]
+
+    # /termsofservices -> /terms-and-conditions (eliminate duplicate legal page)
+    RewriteRule ^termsofservices(\.php)?$ /terms-and-conditions [R=301,L]
+
+    # Legacy query URL (/category.php?id=X -> /category/X)
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+category\.php\?id=([0-9]+) [NC]
     RewriteRule ^category\.php$ /category/%1? [R=301,L]
 
-    # 1. Redirect direct .php requests to extensionless URLs (301 Permanent SEO Redirect)
+    # Redirect direct .php requests to extensionless URLs (skip POST, sitemaps, RSS, AJAX, process)
     RewriteCond %{ENV:REDIRECT_STATUS} ^$
     RewriteCond %{REQUEST_METHOD} !POST
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.*?)\.php[\s?] [NC]
     RewriteCond %{REQUEST_URI} !^.*/sitemap-xml\.php
+    RewriteCond %{REQUEST_URI} !^.*/sitemap-pages\.php
+    RewriteCond %{REQUEST_URI} !^.*/sitemap-categories\.php
     RewriteCond %{REQUEST_URI} !^.*/sitemap-posts\.php
     RewriteCond %{REQUEST_URI} !^.*/rss\.php
     RewriteCond %{REQUEST_URI} !^.*/single\.php
-    RewriteCond %{REQUEST_URI} !^.*/admin/
+    RewriteCond %{REQUEST_URI} !^.*/ajax-get-chart-data\.php
     RewriteCond %{REQUEST_URI} !^.*/process\.php
     RewriteRule ^(.*)\.php$ /$1 [R=301,L]
 
-    # 2. Dynamic XML Sitemap & RSS Feed
-    RewriteRule ^sitemap\.xml$ sitemap-xml.php [L]
+    # ── 7. Modular XML Sitemap Index, Child Sitemaps & RSS Feed ──
+    RewriteRule ^sitemap(-index)?\.xml$ sitemap-xml.php [L]
+    RewriteRule ^sitemap-pages\.xml$ sitemap-pages.php [L]
+    RewriteRule ^sitemap-categories\.xml$ sitemap-categories.php [L]
     RewriteRule ^sitemap-posts\.xml$ sitemap-posts.php [L]
     RewriteRule ^(rss|feed)(\.xml)?$ rss.php [L]
 
-    # 3. Legacy Blog Post Permalinks (routed to single.php for 301 redirect to /<slug>)
-    # /post/bk2lrq/my-article-title or /post/123/my-article-title
-    RewriteRule ^post/([a-zA-Z0-9_-]+)(?:/([a-zA-Z0-9_-]*))?/?$ single.php?id=$1&slug=$2 [L,QSA]
-    RewriteRule ^blog/([a-zA-Z0-9_-]+)(?:/([a-zA-Z0-9_-]*))?/?$ single.php?id=$1&slug=$2 [L,QSA]
+    # ── 8. Legacy Blog Post Permalinks (routed to single.php for 301 redirect to /<slug>) ──
+    RewriteRule ^post/([a-zA-Z0-9_-]+)(?:/([a-zA-Z0-9_-]*))?$ single.php?id=$1&slug=$2 [L,QSA]
+    RewriteRule ^blog/([a-zA-Z0-9_-]+)(?:/([a-zA-Z0-9_-]*))?$ single.php?id=$1&slug=$2 [L,QSA]
 
-    # 4. Clean Category Permalinks
-    # Redirect duplicate category 9 (Sports) to canonical category 4 (Sports)
+    # ── 9. Clean Category Permalinks ──
     RewriteRule ^category/9(?:/.*)?$ /category/4/sports [R=301,L]
-    RewriteRule ^category/([0-9]+)(?:/([a-zA-Z0-9_-]*))?/?$ category.php?id=$1&slug=$2 [L,QSA]
+    RewriteRule ^category/([0-9]+)(?:/([a-zA-Z0-9_-]*))?$ category.php?id=$1&slug=$2 [L,QSA]
 
-    # 5. Clean routes for Analytics & Dashboard
-    RewriteRule ^analytics/?$ analytics_dashboard.php [L,QSA]
-    RewriteRule ^analytics-dashboard/?$ analytics_dashboard.php [L,QSA]
-    RewriteRule ^dashboard/?$ dashboard.php [L,QSA]
+    # ── 10. Clean Admin & Analytics Routes ──
+    RewriteRule ^analytics$ analytics_dashboard.php [L,QSA]
+    RewriteRule ^analytics-dashboard$ analytics_dashboard.php [L,QSA]
+    RewriteRule ^dashboard$ dashboard.php [L,QSA]
 
-    # 6. Extensionless PHP files (e.g. /about -> about.php, /contact -> contact.php)
+    # ── 11. Extensionless PHP files (e.g. /about -> about.php, /contact -> contact.php) ──
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.php -f
-    RewriteRule ^(.*)$ $1.php [L,QSA]
+    RewriteRule ^(.+)$ $1.php [L,QSA]
 
-    # 7. Root-level Clean Blog Post Permalinks (e.g. /my-article-title)
+    # ── 12. Root-level Clean Blog Post Permalinks (e.g. /my-article-title) ──
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^([a-zA-Z0-9_-]+)/?$ single.php?slug=$1 [L,QSA]
+    RewriteRule ^([a-zA-Z0-9_-]+)$ single.php?slug=$1 [L,QSA]
 </IfModule>
 
 # Custom On-Brand 404 Error Document

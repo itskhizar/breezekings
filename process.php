@@ -71,7 +71,7 @@ class Process
       global $session;
       $session->logout();
       session_write_close();
-      header("Location: index.php");
+      header("Location: /");
       exit();
    }
 

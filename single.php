@@ -25,7 +25,7 @@ if ($post_id > 0) {
         LEFT JOIN categories c ON p.category_id = c.id
         LEFT JOIN users u1 ON (p.author_id > 0 AND p.author_id = u1.id)
         LEFT JOIN users u2 ON (p.author_id IS NULL OR p.author_id = 0) AND (p.author = u2.registration_no OR p.author = u2.username)
-        WHERE p.id = $post_id");
+        WHERE p.id = $post_id AND p.is_deleted = 0");
     if ($post_query && mysqli_num_rows($post_query) > 0) {
         $post = mysqli_fetch_assoc($post_query);
     }
@@ -47,7 +47,7 @@ if (!$post) {
             LEFT JOIN categories c ON p.category_id = c.id
             LEFT JOIN users u1 ON (p.author_id > 0 AND p.author_id = u1.id)
             LEFT JOIN users u2 ON (p.author_id IS NULL OR p.author_id = 0) AND (p.author = u2.registration_no OR p.author = u2.username)
-            WHERE p.slug = '$slug_clean' LIMIT 1");
+            WHERE p.slug = '$slug_clean' AND p.is_deleted = 0 AND p.status = 'Published' LIMIT 1");
         if ($post_query && mysqli_num_rows($post_query) > 0) {
             $post = mysqli_fetch_assoc($post_query);
             $post_id = (int)$post['id'];
@@ -114,6 +114,8 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
     }
     $post_desc     = htmlspecialchars($raw_desc);
     $post_title    = htmlspecialchars($post['title']);
+    $seo_title_raw = !empty($post['meta_title']) ? trim($post['meta_title']) : ($post['title'] . ' | Breezekings');
+    $seo_title     = htmlspecialchars($seo_title_raw);
     $post_author   = htmlspecialchars($author_name);
     $category_name = htmlspecialchars($post['category'] ?? 'General');
     $category_url  = $site_url_s . bk_category_url($post['category_id'], $post['category']);
@@ -134,8 +136,8 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
     ?>
 
     <!-- Primary SEO Meta Tags -->
-    <title><?php echo $post_title; ?> | Breezekings</title>
-    <meta name="title" content="<?php echo $post_title; ?> | Breezekings">
+    <title><?php echo $seo_title; ?></title>
+    <meta name="title" content="<?php echo $seo_title; ?>">
     <meta name="description" content="<?php echo $post_desc; ?>">
     <meta name="keywords" content="<?php echo htmlspecialchars($post['tags'] ?? 'tech, blog, breezekings'); ?>">
     <meta name="author" content="<?php echo $post_author; ?>">
@@ -702,7 +704,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                             <article class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-all group flex flex-col justify-between">
                                 <div>
                                     <a href="<?= $rel_url ?>" class="block relative aspect-video overflow-hidden">
-                                        <img src="<?= $rel_img ?>" alt="<?= htmlspecialchars($rel['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='/images/blog-default.jpg'">
+                                        <img src="<?= $rel_img ?>" alt="<?= htmlspecialchars($rel['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='/images/blog-default.svg'">
                                     </a>
                                     <div class="p-4">
                                         <span class="text-[10px] font-bold text-crimson-600 uppercase tracking-widest block mb-1.5"><?= htmlspecialchars($rel['category'] ?? '') ?></span>
@@ -820,7 +822,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                                 <i class="fa-solid fa-fire-flame-curved text-white/50 text-xs"></i>
                             </div>
                             <a href="<?php echo bk_post_url($tr); ?>" class="block relative h-48 lg:h-64">
-                                <img src="<?php echo $tr_thumb; ?>" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" alt="<?php echo htmlspecialchars($tr['title']); ?>" onerror="this.src='/images/blog-default.jpg'">
+                                <img src="<?php echo $tr_thumb; ?>" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" alt="<?php echo htmlspecialchars($tr['title']); ?>" onerror="this.src='/images/blog-default.svg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-navy-950 to-transparent"></div>
                                 <div class="absolute bottom-4 left-4 right-4">
                                     <h4 class="text-lg font-serif font-bold text-white leading-tight group-hover:text-crimson-400 transition-colors line-clamp-2"><?php echo htmlspecialchars($tr['title']); ?></h4>
@@ -867,7 +869,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                                     ?>
                                     <a href="<?php echo $t_url; ?>" class="flex gap-4 group">
                                         <div class="w-20 h-16 shrink-0 rounded-lg overflow-hidden border border-slate-200">
-                                            <img src="<?php echo $t_thumb; ?>" alt="<?php echo htmlspecialchars($t['title']); ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                                            <img src="<?php echo $t_thumb; ?>" alt="<?php echo htmlspecialchars($t['title']); ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                                         </div>
                                         <div>
                                             <h4 class="text-xs font-serif font-bold text-navy-900 leading-snug group-hover:text-crimson-600 transition-colors line-clamp-2"><?php echo htmlspecialchars($t['title']); ?></h4>
@@ -935,7 +937,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                                     ?>
                                             <article class="flex gap-4 group items-center" role="listitem">
                                                 <a href="<?php echo $lp_url; ?>" class="w-24 h-20 flex-shrink-0 rounded-lg overflow-hidden border border-slate-100 shadow-sm">
-                                                    <img src="<?php echo $lp_thumb; ?>" alt="<?php echo $lp_title; ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                                                    <img src="<?php echo $lp_thumb; ?>" alt="<?php echo $lp_title; ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                                                 </a>
                                                 <div class="flex-1 min-w-0">
                                                     <a href="<?php echo $lp_cat_url; ?>" class="text-[9px] font-bold text-crimson-600 uppercase tracking-wider mb-1 block">
@@ -976,7 +978,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                 ?>
                 <article class="group">
                     <a href="<?php echo $r_url; ?>" class="block h-48 overflow-hidden rounded-sm mb-4 relative">
-                        <img src="<?php echo $r_thumb; ?>" alt="<?php echo htmlspecialchars($r['title']); ?>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='/images/blog-default.jpg'">
+                        <img src="<?php echo $r_thumb; ?>" alt="<?php echo htmlspecialchars($r['title']); ?>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='/images/blog-default.svg'">
                     </a>
                     <span class="text-crimson-600 text-[10px] font-bold uppercase tracking-wider block mb-2"><?php echo strtoupper(htmlspecialchars($r['category'])); ?></span>
                     <h3 class="text-lg font-serif font-bold text-navy-900 leading-snug group-hover:text-crimson-600 transition-colors">

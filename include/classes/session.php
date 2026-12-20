@@ -35,14 +35,20 @@ class Session
       if (!$this->logged_in) {
          $this->username = $_SESSION['username'] = GUEST_NAME;
          $this->userlevel = GUEST_LEVEL;
-         $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
-         $database->addActiveGuest($ip, $this->time);
+         if (TRACK_VISITORS) {
+            $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+            $database->addActiveGuest($ip, $this->time);
+         }
       } else {
-         $database->addActiveUser($this->username, $this->time);
+         if (TRACK_VISITORS) {
+            $database->addActiveUser($this->username, $this->time);
+         }
       }
 
-      $database->removeInactiveUsers();
-      $database->removeInactiveGuests();
+      if (TRACK_VISITORS) {
+         $database->removeInactiveUsers();
+         $database->removeInactiveGuests();
+      }
 
       if (isset($_SESSION['url'])) {
          $this->referrer = $_SESSION['url'];

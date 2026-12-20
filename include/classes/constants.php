@@ -49,7 +49,7 @@ define("AGENT_MEMBER_LEVEL", 2); // 5. agent member level .. member control his/
 define("GUEST_LEVEL", 0);        // 6. guest level .. guest only control himself
 
 
-define("TRACK_VISITORS", true);
+define("TRACK_VISITORS", false);
 
 
 define("USER_TIMEOUT", 10);

@@ -267,7 +267,7 @@ $total_results = $result ? mysqli_num_rows($result) : 0;
                                 <?php
                                 if ($result && $total_results > 0) {
                                     while ($row = mysqli_fetch_assoc($result)) {
-                                        $featured_image = $row['featured_image'] ? 'images/posts/'.$row['featured_image'] : 'images/blog-default.jpg';
+                                        $featured_image = $row['featured_image'] ? 'images/posts/'.$row['featured_image'] : 'images/blog-default.svg';
                                         $status_class = $row['status'] == 'Published' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600';
                                         $status_dot = $row['status'] == 'Published' ? 'bg-emerald-500' : 'bg-amber-500';
                                         $post_url = bk_post_url($row);
@@ -279,7 +279,7 @@ $total_results = $result ? mysqli_num_rows($result) : 0;
                                     <td class="px-5 py-4">
                                         <div class="flex items-center gap-3.5">
                                             <div class="relative flex-shrink-0">
-                                                <img src="<?php echo $featured_image; ?>" alt="Thumbnail" class="w-14 h-11 rounded-lg object-cover border border-slate-100 shadow-sm" onerror="this.src='images/blog-default.jpg'">
+                                                <img src="<?php echo $featured_image; ?>" alt="Thumbnail" class="w-14 h-11 rounded-lg object-cover border border-slate-100 shadow-sm" onerror="this.src='images/blog-default.svg'">
                                                 <?php 
                                                 $is_f = !empty($row['is_featured']);
                                                 $star_title = $is_f ? 'Featured post (Hero section) — click to unfeature' : 'Click to make this the Featured Hero post';

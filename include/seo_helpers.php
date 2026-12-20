@@ -77,11 +77,15 @@ if (!function_exists('bk_base_url')) {
     function bk_base_url() {
         static $base = null;
         if ($base === null) {
-            $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ||
-                        (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
-                        ? 'https' : 'http';
             $host = $_SERVER['HTTP_HOST'] ?? 'breezekings.com';
-            $base = $protocol . '://' . $host;
+            $is_local = (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false);
+            if ($is_local) {
+                $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
+                $base = $protocol . '://' . $host;
+            } else {
+                $clean_host = preg_replace('/^www\./i', '', $host);
+                $base = 'https://' . $clean_host;
+            }
         }
         return $base;
     }
@@ -184,7 +188,7 @@ if (!function_exists('bk_thumb_url')) {
             }
             return '/images/posts/' . $img;
         }
-        return '/images/blog-default.jpg';
+        return '/images/blog-default.svg';
     }
 }
 
