@@ -4,6 +4,7 @@
 
 User-agent: *
 Allow: /
+Allow: /css/
 Allow: /images/
 
 # ── Block private admin & backend routes ─────────────────────────────────

@@ -121,30 +121,7 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
     }
     </script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1e2336',
-                            900: '#151928',
-                            950: '#0d101a',
-                        },
-                        crimson: {
-                            500: '#e12b38',
-                            600: '#c5202b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

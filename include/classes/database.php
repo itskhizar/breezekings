@@ -394,7 +394,40 @@ class MySQLDB
          $q .= " AND p.status = '$status'";
       }
 
-      $q .= " ORDER BY COALESCE(p.published_at, p.created_at) DESC, p.id DESC";
+      $q .= " GROUP BY p.id ORDER BY COALESCE(p.published_at, p.created_at) DESC, p.id DESC";
+      return mysqli_query($this->connection, $q);
+   }
+
+   function count_published_posts($exclude_id = 0)
+   {
+      $exclude_sql = ((int)$exclude_id > 0) ? " AND id != " . (int)$exclude_id : "";
+      $res = mysqli_query($this->connection, "SELECT COUNT(*) AS cnt FROM posts WHERE status = 'Published' AND is_deleted = 0 $exclude_sql");
+      if ($res && ($row = mysqli_fetch_assoc($res))) {
+         return (int)$row['cnt'];
+      }
+      return 0;
+   }
+
+   function get_paginated_posts($limit = 12, $offset = 0, $exclude_id = 0)
+   {
+      $limit  = max(1, (int)$limit);
+      $offset = max(0, (int)$offset);
+      $exclude_sql = ((int)$exclude_id > 0) ? " AND p.id != " . (int)$exclude_id : "";
+      $q = "SELECT p.*, c.category,
+                   CASE
+                        WHEN u.display_name IS NOT NULL AND TRIM(u.display_name) != '' THEN TRIM(u.display_name)
+                        WHEN p.author IS NOT NULL AND TRIM(p.author) != '' THEN TRIM(p.author)
+                        WHEN u.username IS NOT NULL AND TRIM(u.username) != '' THEN TRIM(u.username)
+                        ELSE 'BreezeKings Editorial'
+                    END as author_name,
+                   COALESCE(u.profile_image, 'default_avatar.png') as author_avatar
+            FROM posts p
+            LEFT JOIN categories c ON p.category_id = c.id
+            LEFT JOIN users u ON ((p.author_id IS NOT NULL AND p.author_id > 0 AND p.author_id = u.id) OR p.author = u.registration_no OR p.author = u.username OR p.author = u.display_name)
+            WHERE p.is_deleted = 0 AND p.status = 'Published' $exclude_sql
+            GROUP BY p.id
+            ORDER BY COALESCE(p.published_at, p.created_at) DESC, p.id DESC
+            LIMIT $limit OFFSET $offset";
       return mysqli_query($this->connection, $q);
    }
 
@@ -418,6 +451,7 @@ class MySQLDB
             LEFT JOIN categories c ON p.category_id = c.id 
             LEFT JOIN users u ON ((p.author_id IS NOT NULL AND p.author_id > 0 AND p.author_id = u.id) OR p.author = u.registration_no OR p.author = u.username OR p.author = u.display_name)
             WHERE p.category_id = $cat_id AND p.is_deleted = 0 $status_sql
+            GROUP BY p.id
             ORDER BY COALESCE(p.published_at, p.created_at) DESC, p.id DESC";
       return mysqli_query($this->connection, $q);
    }

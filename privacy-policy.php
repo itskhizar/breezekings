@@ -29,23 +29,7 @@ $cur_url_pp  = $site_url_pp . '/privacy-policy';
     <meta name="twitter:title" content="Privacy Policy | Breezekings">
     <meta name="twitter:description" content="Read the Breezekings Privacy Policy to understand how we collect, use, and protect your data.">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        navy: { 800: '#1e2336', 900: '#0B1F3A', 950: '#071526' },
-                        crimson: { 500: '#e12b38', 600: '#C8102E', 700: '#a31a23' }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>

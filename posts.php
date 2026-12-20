@@ -46,33 +46,7 @@ $total_results = $result ? mysqli_num_rows($result) : 0;
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['DM Mono', 'monospace'],
-                    },
-                    colors: {
-                        navy: {
-                            50: '#eef0f7',
-                            800: '#1e2336',
-                            900: '#0B1F3A',
-                            950: '#071324',
-                        },
-                        crimson: {
-                            50: '#fff0f1',
-                            500: '#e12b38',
-                            600: '#C5202B',
-                            700: '#a31a23',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -282,7 +256,7 @@ $total_results = $result ? mysqli_num_rows($result) : 0;
                                                 <img src="<?php echo $featured_image; ?>" alt="Thumbnail" class="w-14 h-11 rounded-lg object-cover border border-slate-100 shadow-sm" onerror="this.src='images/blog-default.svg'">
                                                 <?php 
                                                 $is_f = !empty($row['is_featured']);
-                                                $star_title = $is_f ? 'Featured post (Hero section) — click to unfeature' : 'Click to make this the Featured Hero post';
+                                                $star_title = $is_f ? 'Featured post (Hero section) â€” click to unfeature' : 'Click to make this the Featured Hero post';
                                                 $star_class = $is_f ? 'bg-amber-400 text-white shadow ring-2 ring-white' : 'bg-slate-200/80 text-slate-400 hover:bg-amber-400 hover:text-white';
                                                 ?>
                                                 <a href="posts.php?toggle_featured=<?php echo $row['id']; ?>" class="absolute -top-2 -right-2 w-5 h-5 <?php echo $star_class; ?> rounded-full flex items-center justify-center text-[8px] transition-all cursor-pointer z-10" title="<?php echo $star_title; ?>">

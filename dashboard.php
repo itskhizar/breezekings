@@ -17,32 +17,7 @@ if (!$session->logged_in) {
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            50: '#eef0f7',
-                            800: '#1e2336',
-                            900: '#0B1F3A',
-                            950: '#071324',
-                        },
-                        crimson: {
-                            50: '#fff0f1',
-                            500: '#e12b38',
-                            600: '#C5202B',
-                            700: '#a31a23',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +53,7 @@ if (!$session->logged_in) {
                             <span>BREEZEKINGS</span> <span class="text-slate-300">/</span> <span class="text-crimson-600 font-semibold">MANAGEMENT SUITE</span>
                         </div>
                         <h2 class="text-2xl lg:text-3xl font-extrabold text-[#0B1F3A] tracking-tight">
-                            Welcome back, <?php echo htmlspecialchars(!empty($session->userinfo['display_name']) ? $session->userinfo['display_name'] : $session->username); ?> <span class="text-xl">👋</span>
+                            Welcome back, <?php echo htmlspecialchars(!empty($session->userinfo['display_name']) ? $session->userinfo['display_name'] : $session->username); ?> <span class="text-xl">ðŸ‘‹</span>
                         </h2>
                         <p class="text-xs lg:text-sm text-slate-500 mt-0.5">Platform overview, article performance and content pipeline status.</p>
                     </div>
@@ -117,7 +92,7 @@ if (!$session->logged_in) {
                 $total_users = (int)(mysqli_fetch_assoc($total_users_res)['count'] ?? 0);
                 ?>
 
-                <!-- ── Enhanced Stats Row ──────────────────────────────────── -->
+                <!-- â”€â”€ Enhanced Stats Row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
                     
                     <!-- Card 1: Published Articles -->
@@ -192,7 +167,7 @@ if (!$session->logged_in) {
 
                 </div>
 
-                <!-- ── Action Shortcuts Grid ───────────────────────────────── -->
+                <!-- â”€â”€ Action Shortcuts Grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
                     <a href="analytics_dashboard.php" class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex flex-col items-center justify-center gap-2 hover:border-indigo-600 hover:shadow-md transition-all group">
                         <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
@@ -238,7 +213,7 @@ if (!$session->logged_in) {
                     </a>
                 </div>
 
-                <!-- ── Analytics Quick Insight Banner ─────────────────────── -->
+                <!-- â”€â”€ Analytics Quick Insight Banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
                 <div class="mb-8 bg-gradient-to-r from-[#0B1F3A] via-[#15233e] to-[#1e1e3b] rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6 border border-white/10 relative overflow-hidden">
                     <div class="relative z-10 max-w-xl">
                         <div class="inline-flex items-center gap-2 bg-indigo-500/20 border border-indigo-400/30 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-2">
@@ -257,7 +232,7 @@ if (!$session->logged_in) {
                     <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
                 </div>
 
-                <!-- ── Two-Column Main Content ─────────────────────────────── -->
+                <!-- â”€â”€ Two-Column Main Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
                     
                     <!-- Left: Recent Articles Table -->

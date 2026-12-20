@@ -13,32 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><rect width='44' height='44' rx='10' fill='%230b1f3a'/><path d='M12 9H22.5C25.5 9 27.5 10.5 27.5 13C27.5 14.8 26.2 16.2 24.5 16.8C26.8 17.4 28.5 19 28.5 21.5C28.5 24.5 26 26.5 22.5 26.5H12V9ZM16.5 13V16.2H21.5C22.8 16.2 23.5 15.5 23.5 14.6C23.5 13.7 22.8 13 21.5 13H16.5ZM16.5 19.3V22.5H22C23.5 22.5 24.3 21.7 24.3 20.9C24.3 20 23.5 19.3 22 19.3H16.5Z' fill='%23ffffff'/><path d='M22 19L29 11H34.5L26.5 20L35 31H29.5L23.5 23' fill='%23C5202B'/></svg>">
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            DEFAULT: '#0B1F3A',
-                            900: '#071527',
-                            800: '#0B1F3A',
-                            700: '#142B4D',
-                        },
-                        crimson: {
-                            DEFAULT: '#C5202B',
-                            hover: '#A81923',
-                            50: '#FDF2F3',
-                            100: '#FCE7E8',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,7 +138,7 @@
                                 id="password" 
                                 name="pass" 
                                 class="block w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-navy/20 focus:border-navy transition-all text-sm text-slate-900 placeholder-slate-400 font-medium" 
-                                placeholder="••••••••••••"
+                                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                                 required
                                 autocomplete="current-password"
                             >

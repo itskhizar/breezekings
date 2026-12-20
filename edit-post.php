@@ -34,40 +34,7 @@ if ($session->userlevel < 1 && !$is_author) {
     <title>Edit Post | BlogAdmin</title>
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
-                    },
-                    colors: {
-                        brand: {
-                            sidebar: '#151928',
-                            blue: '#0d6efd',
-                            hover: '#0b5ed7',
-                        },
-                        navy: {
-                            50: '#eef0f7',
-                            800: '#1e2336',
-                            900: '#0B1F3A',
-                            950: '#071324',
-                        },
-                        crimson: {
-                            50: '#fff0f1',
-                            100: '#ffe1e3',
-                            200: '#ffc7ca',
-                            500: '#e12b38',
-                            600: '#C5202B',
-                            700: '#a31a23',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,7 +494,7 @@ if ($session->userlevel < 1 && !$is_author) {
     </div>
 
     <script>
-        // ── Double-submission prevention ──────────────────────────────────────
+        // â”€â”€ Double-submission prevention â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         let _isSubmitting = false;
         const _TOKEN_KEY  = 'bk_submit_token_edit_<?php echo $id; ?>';
 
@@ -544,7 +511,7 @@ if ($session->userlevel < 1 && !$is_author) {
             try { sessionStorage.setItem(_TOKEN_KEY, tok); } catch(e) {}
         })();
 
-        // ── Form submission helper (Syncs Visual & HTML modes) ──────────────────
+        // â”€â”€ Form submission helper (Syncs Visual & HTML modes) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function submitPost() {
             if (_isSubmitting) return;
 
@@ -581,7 +548,7 @@ if ($session->userlevel < 1 && !$is_author) {
             document.getElementById('postForm').submit();
         }
 
-        // ── Keyboard shortcuts ────────────────────────────────────────────────
+        // â”€â”€ Keyboard shortcuts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         document.addEventListener('keydown', function(e) {
             if ((e.ctrlKey || e.metaKey) && e.key === 's') {
                 e.preventDefault();
@@ -593,7 +560,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         });
 
-        // ── Slugify & Permalink Management (WordPress-style) ──────────────────
+        // â”€â”€ Slugify & Permalink Management (WordPress-style) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function slugify(text) {
             return text.toString().toLowerCase().trim()
                 .normalize('NFD')
@@ -702,7 +669,7 @@ if ($session->userlevel < 1 && !$is_author) {
             });
         }
 
-        // ── Image Preview ────────────────────────────────────────────────────
+        // â”€â”€ Image Preview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function previewImage(input) {
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
@@ -715,7 +682,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         }
 
-        // ── Tag System (WordPress-Style Seamless Tagging) ────────────────────
+        // â”€â”€ Tag System (WordPress-Style Seamless Tagging) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         const tagContainer = document.getElementById('tagContainer');
         const tagInput     = document.getElementById('tagInput');
         const hiddenTags   = document.getElementById('hiddenTags');
@@ -839,7 +806,7 @@ if ($session->userlevel < 1 && !$is_author) {
 
         updateTags(false);
 
-        // ── Editor Formatting Helpers ─────────────────────────────────────────
+        // â”€â”€ Editor Formatting Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         const editor = document.getElementById('editor');
         const rawHtmlEditor = document.getElementById('rawHtmlEditor');
         const editorToolbar = document.getElementById('editorToolbar');
@@ -888,7 +855,7 @@ if ($session->userlevel < 1 && !$is_author) {
             });
         }
 
-        // Clean & sanitize pasted content — handles both rich text and raw HTML source directly in Visual mode!
+        // Clean & sanitize pasted content â€” handles both rich text and raw HTML source directly in Visual mode!
         editor.addEventListener('paste', function(e) {
             const plainText = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
             const html      = e.clipboardData ? e.clipboardData.getData('text/html')  : '';
@@ -929,7 +896,7 @@ if ($session->userlevel < 1 && !$is_author) {
                         document.execCommand('insertHTML', false, cleanHtml);
                     }
 
-                    showEditorToast('✨ HTML formatted and rendered directly in Visual view! Toolbar is ready.', 'green');
+                    showEditorToast('âœ¨ HTML formatted and rendered directly in Visual view! Toolbar is ready.', 'green');
                     updateWordCount();
                     return;
                 } catch(err) {
@@ -966,7 +933,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         });
 
-        // ── Editor Toast Notification ────────────────────────────────────────
+        // â”€â”€ Editor Toast Notification â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function showEditorToast(message, type) {
             const existing = document.getElementById('editorToast');
             if (existing) existing.remove();
@@ -1058,7 +1025,7 @@ if ($session->userlevel < 1 && !$is_author) {
             updateWordCount();
         }
 
-        // ── Link Insertion / Editing Logic (Guest Posting Core) ───────────────
+        // â”€â”€ Link Insertion / Editing Logic (Guest Posting Core) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         const linkModal          = document.getElementById('linkModal');
         const linkModalTitle     = document.getElementById('linkModalTitle');
         const linkUrlInput       = document.getElementById('linkUrlInput');
@@ -1301,7 +1268,7 @@ if ($session->userlevel < 1 && !$is_author) {
             }
         });
 
-        // ── Toggle Raw HTML Mode ─────────────────────────────────────────────
+        // â”€â”€ Toggle Raw HTML Mode â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function toggleHtmlMode() {
             isHtmlMode = !isHtmlMode;
             const htmlModeBtn = document.getElementById('htmlModeBtn');
@@ -1336,7 +1303,7 @@ if ($session->userlevel < 1 && !$is_author) {
             updateWordCount();
         });
 
-        // ── Word Count & SEO Warning ─────────────────────────────────────────
+        // â”€â”€ Word Count & SEO Warning â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         const wordCountDisplay   = document.getElementById('wordCount');
         const linkCountDisplay   = document.getElementById('linkCount');
         const headingCountDisplay= document.getElementById('headingCount');
@@ -1361,15 +1328,15 @@ if ($session->userlevel < 1 && !$is_author) {
             if (words === 0) {
                 seoWarning.style.opacity = '0';
             } else if (words < 300) {
-                seoWarning.innerText   = '⚠ Too short for SEO (min 300 words)';
+                seoWarning.innerText   = 'âš  Too short for SEO (min 300 words)';
                 seoWarning.className   = 'text-amber-500 font-medium transition-all';
                 seoWarning.style.opacity = '1';
             } else if (words < 800) {
-                seoWarning.innerText   = '✓ Good — 800+ words recommended for guest posts';
+                seoWarning.innerText   = 'âœ“ Good â€” 800+ words recommended for guest posts';
                 seoWarning.className   = 'text-blue-500 font-medium transition-all';
                 seoWarning.style.opacity = '1';
             } else {
-                seoWarning.innerText   = '✓ Excellent length for SEO!';
+                seoWarning.innerText   = 'âœ“ Excellent length for SEO!';
                 seoWarning.className   = 'text-emerald-500 font-medium transition-all';
                 seoWarning.style.opacity = '1';
             }
@@ -1378,7 +1345,7 @@ if ($session->userlevel < 1 && !$is_author) {
         editor.addEventListener('input', updateWordCount);
         updateWordCount();
 
-        // ── Validation / Draft Fallback ──────────────────────────────────────
+        // â”€â”€ Validation / Draft Fallback â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         const postForm       = document.getElementById('postForm');
         const postStatus     = document.getElementById('postStatus');
         const statusNote     = document.getElementById('statusNote');
@@ -1414,13 +1381,13 @@ if ($session->userlevel < 1 && !$is_author) {
 
         checkMandatoryFields();
 
-        // ── Auto-update slug preview when title changes (edit mode keeps existing slug by default) ──
+        // â”€â”€ Auto-update slug preview when title changes (edit mode keeps existing slug by default) â”€â”€
         if (postTitle) {
             postTitle.addEventListener('input', function() {
                 // Only auto-update if user hasn't customised the slug
                 const currentSlug = postSlug ? postSlug.value.trim() : '';
                 const slugFromTitle = slugify(this.value);
-                // In edit mode we don't auto-override existing slugs — just update preview display
+                // In edit mode we don't auto-override existing slugs â€” just update preview display
                 updateSlugDisplay();
             });
         }

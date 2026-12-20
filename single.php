@@ -317,30 +317,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
     </script>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1e2336',
-                            900: '#151928',
-                            950: '#0d101a',
-                        },
-                        crimson: {
-                            500: '#e12b38',
-                            600: '#c5202b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -999,7 +976,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
     <?php include 'include/frontend_footer.php'; ?>
 
     <script>
-    // ── Reading Progress Bar ─────────────────────────────────────────────
+    // â”€â”€ Reading Progress Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     (function() {
         const bar     = document.getElementById('reading-progress');
         const article = document.getElementById('article-body');
@@ -1018,7 +995,7 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
         updateProgress();
     })();
 
-    // ── Copy Article URL ─────────────────────────────────────────────────
+    // â”€â”€ Copy Article URL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     function copyArticleUrl() {
         const url = window.location.href;
         const btn = document.getElementById('copyUrlBtn');

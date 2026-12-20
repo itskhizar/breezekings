@@ -1,0 +1,33 @@
+# Breezekings
+
+> Independent digital publication delivering practical, well-researched guides and reporting on Artificial Intelligence, Technology, Business, Health, Fashion, Entertainment, Lifestyle, and World News.
+
+## Site Overview
+- Canonical URL: https://breezekings.com/
+- Language: English (en-US)
+- Editorial Contact: azamwaseem44@gmail.com
+- Sitemap Index: https://breezekings.com/sitemap-index.xml
+- RSS Feed: https://breezekings.com/rss.xml
+
+## Core Topic Hubs
+- Technology: https://breezekings.com/category/2/tech
+- AI: https://breezekings.com/category/30/ai
+- Business: https://breezekings.com/category/12/business
+- News: https://breezekings.com/category/11/news
+- Health: https://breezekings.com/category/15/health
+- Entertainment: https://breezekings.com/category/16/entertainment
+- Lifestyle: https://breezekings.com/category/17/lifestyle
+- Fashion: https://breezekings.com/category/29/fashion
+
+## Core Pages & Editorial Policies
+- About Breezekings: https://breezekings.com/about
+- Contact Us: https://breezekings.com/contact
+- Editorial Disclaimer: https://breezekings.com/disclaimer
+- Privacy Policy: https://breezekings.com/privacy-policy
+- Terms & Conditions: https://breezekings.com/terms-and-conditions
+- Cookie Policy: https://breezekings.com/cookie-policy
+
+## Child Sitemaps
+- Core Pages: https://breezekings.com/sitemap-pages.xml
+- Active Categories: https://breezekings.com/sitemap-categories.xml
+- Published Articles & Images: https://breezekings.com/sitemap-posts.xml

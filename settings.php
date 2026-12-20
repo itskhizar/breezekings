@@ -14,25 +14,7 @@ if (!$session->logged_in) {
     <title>Profile Settings | Breezekings Admin</title>
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            sidebar: '#151928',
-                            blue: '#0d6efd',
-                            hover: '#0b5ed7',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -243,15 +225,15 @@ if (!$session->logged_in) {
                                 <div class="space-y-4">
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-500 mb-2">Current Password</label>
-                                        <input type="password" name="curpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="••••••••" required>
+                                        <input type="password" name="curpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-500 mb-2">New Password</label>
-                                        <input type="password" name="newpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="••••••••" required>
+                                        <input type="password" name="newpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-500 mb-2">Confirm New Password</label>
-                                        <input type="password" name="confpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="••••••••" required>
+                                        <input type="password" name="confpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
                                     </div>
                                 </div>
 
