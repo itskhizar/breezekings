@@ -610,9 +610,40 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                 
                 <!-- Right Content Area (70%) -->
                 <main class="lg:w-[70%] flex-1">
-                    
+                    <?php
+                    $rendered_body = bk_render_content($post['content']);
+                    $toc_items = [];
+                    $toc_idx = 0;
+                    $rendered_body = preg_replace_callback('/<h2([^>]*)>(.*?)<\/h2>/is', function ($m) use (&$toc_items, &$toc_idx) {
+                        $toc_idx++;
+                        $plain = trim(strip_tags($m[2]));
+                        if ($plain === '') return $m[0];
+                        $slug_id = 'section-' . $toc_idx . '-' . bk_slugify($plain);
+                        $toc_items[] = ['id' => $slug_id, 'text' => $plain];
+                        $attrs = preg_replace('/\s+id="[^"]*"/i', '', $m[1]);
+                        return '<h2' . $attrs . ' id="' . $slug_id . '">' . $m[2] . '</h2>';
+                    }, $rendered_body);
+                    ?>
+
+                    <?php if (count($toc_items) >= 3): ?>
+                    <nav aria-label="Table of contents" class="max-w-4xl mx-auto mb-8 p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-[11px] font-extrabold uppercase tracking-[.15em] text-navy-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-list-ul text-crimson-600"></i> In This Guide
+                        </p>
+                        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-700 list-decimal list-inside">
+                            <?php foreach ($toc_items as $ti): ?>
+                            <li>
+                                <a href="#<?php echo htmlspecialchars($ti['id']); ?>" class="hover:text-crimson-600 hover:underline font-medium transition-colors">
+                                    <?php echo htmlspecialchars($ti['text']); ?>
+                                </a>
+                            </li>
+                            <?php endforeach; ?>
+                        </ol>
+                    </nav>
+                    <?php endif; ?>
+
                     <div class="article-content max-w-4xl mx-auto" id="article-body">
-                        <?php echo bk_render_content($post['content']); ?>
+                        <?php echo $rendered_body; ?>
                     </div>
 
                     <!-- Social Share Bar -->
@@ -646,12 +677,15 @@ $author_img = bk_avatar_url($post['author_avatar'] ?? $author_info['profile_imag
                             <?php else: ?>
                                 <p class="text-xs text-slate-500 leading-relaxed mb-3.5">Lead technology editor and research analyst at Breezekings, specializing in artificial intelligence, software tools, digital security, and consumer technology trends.</p>
                             <?php endif; ?>
-                            <div class="flex gap-4">
-                                <a href="mailto:<?php echo htmlspecialchars(!empty($author_info['email']) ? $author_info['email'] : 'contact@breezekings.com'); ?>" class="text-[10px] font-bold text-crimson-600 hover:text-crimson-800 uppercase tracking-widest transition-colors flex items-center gap-1.5">
+                            <div class="flex flex-wrap gap-4">
+                                <a href="mailto:<?php echo htmlspecialchars(!empty($author_info['email']) ? $author_info['email'] : 'azamwaseem44@gmail.com'); ?>" class="text-[10px] font-bold text-crimson-600 hover:text-crimson-800 uppercase tracking-widest transition-colors flex items-center gap-1.5">
                                     <i class="fa-solid fa-envelope text-xs"></i> Contact Author
                                 </a>
                                 <a href="/about" class="text-[10px] font-bold text-navy-900 hover:text-crimson-600 uppercase tracking-widest transition-colors flex items-center gap-1.5">
                                     <i class="fa-solid fa-users text-xs"></i> Editorial Team
+                                </a>
+                                <a href="/disclaimer" class="text-[10px] font-bold text-slate-500 hover:text-crimson-600 uppercase tracking-widest transition-colors flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-xs"></i> Editorial Policy
                                 </a>
                             </div>
                         </div>
