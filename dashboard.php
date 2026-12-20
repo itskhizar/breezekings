@@ -349,14 +349,37 @@ if (!$session->logged_in) {
                             ?>
                         </div>
 
-                        <!-- SEO Best Practices Banner -->
-                        <div class="mt-6 bg-[#0B1F3A] text-white rounded-xl p-4 shadow-sm">
-                            <div class="flex items-center gap-2 mb-1.5 text-crimson-400 text-xs font-bold uppercase tracking-wider">
-                                <i class="fa-solid fa-bolt"></i> SEO Architecture Active
+                        <!-- Live Sitemaps & SEO / GEO Hub -->
+                        <div class="mt-6 bg-[#0B1F3A] text-white rounded-xl p-5 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2 text-crimson-400 text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-sitemap"></i> Live Sitemaps &amp; SEO Hub
+                                </div>
+                                <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Indexed Ready</span>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">
-                                Sitemaps & clean encoded permalinks are auto-generated. When publishing a post, assign a high-res featured image and 300+ words to rank in Google Images & Discover.
-                            </p>
+                            <div class="grid grid-cols-1 gap-2 text-xs mb-3">
+                                <a href="/sitemap-index.xml" target="_blank" class="flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 transition-colors">
+                                    <span class="font-semibold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-crimson-400"></i> Master Sitemap Index</span>
+                                    <span class="font-mono text-[10px] text-slate-300">/sitemap-index.xml</span>
+                                </a>
+                                <a href="/sitemap-pages.xml" target="_blank" class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+                                    <span class="text-slate-200">Core Pages Sitemap</span>
+                                    <span class="font-mono text-[10px] text-slate-400">7 URLs</span>
+                                </a>
+                                <a href="/sitemap-categories.xml" target="_blank" class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+                                    <span class="text-slate-200">Categories Sitemap</span>
+                                    <span class="font-mono text-[10px] text-slate-400"><?php echo $total_categories; ?> hubs</span>
+                                </a>
+                                <a href="/sitemap-posts.xml" target="_blank" class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+                                    <span class="text-slate-200">Posts &amp; Images Sitemap</span>
+                                    <span class="font-mono text-[10px] text-emerald-300"><?php echo number_format($published_posts); ?> posts</span>
+                                </a>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-white/10 text-[10px] font-semibold">
+                                <a href="/robots.txt" target="_blank" class="px-2.5 py-1 rounded bg-white/10 hover:bg-crimson-600 text-slate-200 hover:text-white transition-colors">robots.txt</a>
+                                <a href="/llms.txt" target="_blank" class="px-2.5 py-1 rounded bg-white/10 hover:bg-crimson-600 text-slate-200 hover:text-white transition-colors">llms.txt (GEO)</a>
+                                <a href="/rss.xml" target="_blank" class="px-2.5 py-1 rounded bg-white/10 hover:bg-crimson-600 text-slate-200 hover:text-white transition-colors">RSS Feed</a>
+                            </div>
                         </div>
 
                     </div>
@@ -365,11 +388,12 @@ if (!$session->logged_in) {
             </div>
             
             <!-- Footer -->
-            <footer class="bg-white border-t border-slate-200 py-4 px-6 md:px-8 text-xs font-medium flex justify-between items-center mt-auto">
+            <footer class="bg-white border-t border-slate-200 py-4 px-6 md:px-8 text-xs font-medium flex flex-wrap justify-between items-center gap-3 mt-auto">
                 <p class="text-slate-500">&copy; <?php echo date('Y'); ?> Breezekings Publishing Suite. All rights reserved.</p>
-                <div class="flex gap-4">
+                <div class="flex flex-wrap gap-4">
                     <a href="/privacy-policy" target="_blank" class="text-slate-400 hover:text-crimson-600 transition-colors">Privacy Policy</a>
-                    <a href="/termsofservices" target="_blank" class="text-slate-400 hover:text-crimson-600 transition-colors">Terms of Service</a>
+                    <a href="/terms-and-conditions" target="_blank" class="text-slate-400 hover:text-crimson-600 transition-colors">Terms &amp; Conditions</a>
+                    <a href="/disclaimer" target="_blank" class="text-slate-400 hover:text-crimson-600 transition-colors">Disclaimer</a>
                 </div>
             </footer>
         </main>
