@@ -13,7 +13,7 @@ $site_url = bk_base_url();
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
     <meta name="theme-color" content="#0B1F3A">
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -44,7 +44,7 @@ $site_url = bk_base_url();
                     <input 
                         type="text" 
                         name="q" 
-                        placeholder="Search Breezekings articlesâ€¦" 
+                        placeholder="Search Breezekings articlesÃ¢â‚¬Â¦" 
                         class="w-full bg-white border border-slate-300 rounded-full py-3.5 pl-5 pr-14 text-sm text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-navy-900/20 focus:border-navy-900 transition-all"
                     >
                     <button type="submit" class="absolute right-2 bg-navy-900 hover:bg-navy-950 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">

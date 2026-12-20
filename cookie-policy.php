@@ -29,7 +29,7 @@ $canonical_url = $site_url . '/cookie-policy';
     <meta name="twitter:title" content="Cookie Policy &amp; Ads Disclosure | Breezekings">
     <meta name="twitter:description" content="Learn how Breezekings uses cookies and how Google AdSense serves relevant advertising.">
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>

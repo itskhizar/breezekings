@@ -14,7 +14,7 @@ if (!$session->logged_in) {
     <title>Profile Settings | Breezekings Admin</title>
     
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,17 +31,17 @@ if (!$session->logged_in) {
         .sidebar-link.active { background-color: rgba(255, 255, 255, 0.08); border-left: 3px solid #0d6efd; }
     </style>
 </head>
-<body class="flex h-[100dvh] overflow-hidden text-slate-800 antialiased">
+<body class="flex min-h-screen text-slate-800 antialiased">
 
     <?php include 'include/admin_sidebar.php'; ?>
     
     <!-- Main Wrapper -->
-    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
         
         <?php include 'include/admin_header.php'; ?>
 
         <!-- Main Content -->
-        <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 flex flex-col">
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col">
             <div class="max-w-[1400px] mx-auto w-full">
                 
                 <!-- Page Header -->
@@ -225,15 +225,15 @@ if (!$session->logged_in) {
                                 <div class="space-y-4">
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-500 mb-2">Current Password</label>
-                                        <input type="password" name="curpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢" required>
+                                        <input type="password" name="curpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢" required>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-500 mb-2">New Password</label>
-                                        <input type="password" name="newpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢" required>
+                                        <input type="password" name="newpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢" required>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-500 mb-2">Confirm New Password</label>
-                                        <input type="password" name="confpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢" required>
+                                        <input type="password" name="confpass" class="w-full bg-white border border-slate-200 rounded px-4 py-2 text-sm text-slate-800 focus:outline-none focus:border-brand-blue transition-colors" placeholder="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢" required>
                                     </div>
                                 </div>
 

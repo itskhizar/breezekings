@@ -13,7 +13,7 @@ $site_url = bk_base_url();
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
     <meta name="theme-color" content="#0B1F3A">
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>

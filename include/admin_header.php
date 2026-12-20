@@ -1,5 +1,5 @@
 <!-- Topbar -->
-<header class="h-16 bg-white flex items-center justify-between px-6 shrink-0 shadow-sm z-10 relative">
+<header class="sticky top-0 h-16 bg-white flex items-center justify-between px-6 shrink-0 shadow-sm z-20">
     <div class="flex items-center gap-4">
         <!-- Sidebar Toggle (Mobile) -->
         <button id="sidebarToggle" class="lg:hidden text-slate-500 hover:text-slate-800 transition-colors">

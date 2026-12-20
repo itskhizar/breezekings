@@ -1,5 +1,5 @@
 <!-- Sidebar -->
-<aside id="sidebar" class="fixed lg:relative w-64 bg-[#0B1F3A] text-white flex flex-col h-full shrink-0 z-40 transition-transform duration-300 -translate-x-full lg:translate-x-0 border-r border-white/5">
+<aside id="sidebar" class="fixed inset-y-0 left-0 lg:sticky lg:top-0 lg:h-screen w-64 bg-[#0B1F3A] text-white flex flex-col shrink-0 z-40 transition-transform duration-300 -translate-x-full lg:translate-x-0 border-r border-white/5">
     <style>
         .sidebar-link { transition: all 0.2s ease; border-left: 3px solid transparent; }
         .sidebar-link:hover { background-color: rgba(255, 255, 255, 0.06); color: #ffffff; }

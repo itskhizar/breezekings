@@ -6,7 +6,7 @@ if (!$conn) {
     die("Database connection failed.");
 }
 
-// ── SEO, Pagination & Data Gathering Before Output ──────────────────────────
+// â”€â”€ SEO, Pagination & Data Gathering Before Output â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 $site_name        = 'Breezekings';
 $site_tagline     = 'AI, Technology, Business, Health, Lifestyle & News Guides';
 $site_url         = bk_base_url();
@@ -123,7 +123,7 @@ $next_url    = (!$search_q && $page < $total_pages) ? ($site_url . '/?page=' . (
 if ($search_q) {
     $page_title = 'Search: ' . $search_q . ' | ' . $site_name;
 } elseif ($page > 1) {
-    $page_title = 'Latest Articles — Page ' . $page . ' | ' . $site_name;
+    $page_title = 'Latest Articles â€” Page ' . $page . ' | ' . $site_name;
 } else {
     $page_title = $site_name . ' | ' . $site_tagline;
 }
@@ -152,7 +152,7 @@ foreach ($posts_list as $p_item) {
 $home_faqs = [
     [
         'q' => 'What topics does Breezekings cover?',
-        'a' => 'Breezekings publishes practical, well-researched articles across AI, Technology, Business, Health, Entertainment, Fashion, Lifestyle, and World News — written for readers who want actionable insights rather than clickbait.'
+        'a' => 'Breezekings publishes practical, well-researched articles across AI, Technology, Business, Health, Entertainment, Fashion, Lifestyle, and World News â€” written for readers who want actionable insights rather than clickbait.'
     ],
     [
         'q' => 'How often are new guides and articles published on Breezekings?',
@@ -185,7 +185,7 @@ foreach ($home_faqs as $fq) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ── Primary SEO ─────────────────────────────────────────── -->
+    <!-- â”€â”€ Primary SEO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
     <title><?php echo $page_title; ?></title>
     <meta name="description" content="<?php echo $meta_description; ?>">
     <meta name="keywords" content="breezekings, AI guides, technology news, business strategy, health tips, lifestyle, fashion, entertainment, online tools">
@@ -203,7 +203,7 @@ foreach ($home_faqs as $fq) {
     <link rel="alternate" type="application/rss+xml" title="Breezekings RSS Feed" href="<?php echo $site_url; ?>/rss.xml">
     <meta name="theme-color" content="#0B1F3A">
 
-    <!-- ── Open Graph ──────────────────────────────────────────── -->
+    <!-- â”€â”€ Open Graph â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?php echo $site_name; ?>">
     <meta property="og:title" content="<?php echo $page_title; ?>">
@@ -214,13 +214,13 @@ foreach ($home_faqs as $fq) {
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
 
-    <!-- ── Twitter Card ────────────────────────────────────────── -->
+    <!-- â”€â”€ Twitter Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?php echo $page_title; ?>">
     <meta name="twitter:description" content="<?php echo $meta_description; ?>">
     <meta name="twitter:image" content="<?php echo $og_image; ?>">
 
-    <!-- ── Schema.org: WebSite, Organization, ItemList & FAQPage (SEO + AEO + GEO) ── -->
+    <!-- â”€â”€ Schema.org: WebSite, Organization, ItemList & FAQPage (SEO + AEO + GEO) â”€â”€ -->
     <script type="application/ld+json">
     <?php
     $graph = [
@@ -274,10 +274,10 @@ foreach ($home_faqs as $fq) {
     ?>
     </script>
 
-    <!-- ── Production Compiled Tailwind CSS (Zero CDN Warning) ── -->
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=2">
+    <!-- â”€â”€ Production Compiled Tailwind CSS (Zero CDN Warning) â”€â”€ -->
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
 
-    <!-- ── Google Fonts & Icons ────────────────────────────────── -->
+    <!-- â”€â”€ Google Fonts & Icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
@@ -298,11 +298,11 @@ foreach ($home_faqs as $fq) {
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-crimson-500 selection:text-white overflow-x-hidden">
+<body class="text-slate-800 antialiased selection:bg-crimson-500 selection:text-white">
 
     <?php include 'include/frontend_header.php'; ?>
 
-    <!-- ── TRENDING TICKER ─────────────────────────────────────── -->
+    <!-- â”€â”€ TRENDING TICKER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
     <div class="bg-crimson-600 text-white text-[11px] font-semibold py-2 overflow-hidden relative z-40 shadow-sm" aria-label="Trending articles">
         <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 overflow-hidden">
             <span class="shrink-0 tracking-[.15em] font-bold font-mono text-[10px] border-r border-white/30 pr-4">TRENDING NOW</span>
@@ -326,7 +326,7 @@ foreach ($home_faqs as $fq) {
 
     <main id="main-content" class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
 
-        <!-- ── TOPIC HUB BAR (Swipeable on Mobile + Googlebot Topical Signals) ── -->
+        <!-- â”€â”€ TOPIC HUB BAR (Swipeable on Mobile + Googlebot Topical Signals) â”€â”€ -->
         <nav aria-label="Browse categories" class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 flex-nowrap sm:flex-wrap">
                 <a href="/" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors <?php echo !$search_q ? 'bg-navy-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-navy-900'; ?>">
@@ -362,10 +362,10 @@ foreach ($home_faqs as $fq) {
             $hero_avatar   = bk_avatar_url($hero['author_avatar'] ?? null, $hero_author);
             $hero_cat      = htmlspecialchars($hero['category'] ?? 'Featured');
             $hero_title    = htmlspecialchars($hero['title']);
-            $hero_excerpt  = htmlspecialchars(bk_clean_text(!empty($hero['excerpt']) ? $hero['excerpt'] : substr(strip_tags($hero['content']), 0, 170) . '…'));
+            $hero_excerpt  = htmlspecialchars(bk_clean_text(!empty($hero['excerpt']) ? $hero['excerpt'] : substr(strip_tags($hero['content']), 0, 170) . 'â€¦'));
             $hero_url      = bk_post_url($hero);
         ?>
-        <!-- ── BALANCED MAGAZINE HERO (8-col Hero + 4-col Must-Read Stack) ── -->
+        <!-- â”€â”€ BALANCED MAGAZINE HERO (8-col Hero + 4-col Must-Read Stack) â”€â”€ -->
         <section aria-label="Featured and trending stories" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14 items-stretch">
 
             <!-- Left 8 Columns: Featured Lead Story -->
@@ -451,7 +451,7 @@ foreach ($home_faqs as $fq) {
         </section>
         <?php endif; ?>
 
-        <!-- ── LATEST STORIES 3-COLUMN EDITORIAL GRID (With SEO Pagination) ── -->
+        <!-- â”€â”€ LATEST STORIES 3-COLUMN EDITORIAL GRID (With SEO Pagination) â”€â”€ -->
         <section aria-label="Latest articles" class="mb-16">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
                 <?php if ($search_q): ?>
@@ -459,10 +459,10 @@ foreach ($home_faqs as $fq) {
                         Search Results for &ldquo;<?php echo $search_q; ?>&rdquo;
                         <span class="text-sm font-sans font-medium text-slate-400 ml-2">(<?php echo $total_posts; ?> found)</span>
                     </h1>
-                    <a href="/" class="text-xs font-bold text-crimson-600 hover:underline">← Clear Search</a>
+                    <a href="/" class="text-xs font-bold text-crimson-600 hover:underline">â† Clear Search</a>
                 <?php else: ?>
                     <h2 class="text-2xl sm:text-3xl font-serif font-bold text-navy-900 section-title">
-                        <?php echo $page > 1 ? 'Latest Stories — Page ' . $page : 'Latest Stories'; ?>
+                        <?php echo $page > 1 ? 'Latest Stories â€” Page ' . $page : 'Latest Stories'; ?>
                     </h2>
                     <span class="text-xs font-semibold text-slate-500">
                         Page <?php echo $page; ?> of <?php echo $total_pages; ?>
@@ -480,7 +480,7 @@ foreach ($home_faqs as $fq) {
                     $read_time     = $database->getReadingTime($post['content']);
                     $cat_name      = htmlspecialchars($post['category'] ?? 'General');
                     $post_title    = htmlspecialchars($post['title']);
-                    $raw_excerpt   = !empty($post['excerpt']) ? $post['excerpt'] : substr(strip_tags($post['content']), 0, 145) . '…';
+                    $raw_excerpt   = !empty($post['excerpt']) ? $post['excerpt'] : substr(strip_tags($post['content']), 0, 145) . 'â€¦';
                     $excerpt       = htmlspecialchars(bk_clean_text($raw_excerpt));
                     $author_name   = htmlspecialchars(!empty($post['author_name']) ? $post['author_name'] : 'BreezeKings Editorial');
                     $author_avatar = bk_avatar_url($post['author_avatar'] ?? null, $author_name);
@@ -519,7 +519,7 @@ foreach ($home_faqs as $fq) {
                 <?php endforeach; ?>
             </div>
 
-            <!-- ── SEO-Friendly Server-Side Pagination ────────────────── -->
+            <!-- â”€â”€ SEO-Friendly Server-Side Pagination â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
             <?php if (!$search_q && $total_pages > 1): ?>
             <nav aria-label="Article pagination" class="mt-12 flex flex-wrap items-center justify-center gap-2">
                 <?php if ($page > 1): ?>
@@ -555,7 +555,7 @@ foreach ($home_faqs as $fq) {
             <?php endif; ?>
         </section>
 
-        <!-- ── EXPLORE BY TOPIC HUBS (Internal Linking & Topical Authority) ── -->
+        <!-- â”€â”€ EXPLORE BY TOPIC HUBS (Internal Linking & Topical Authority) â”€â”€ -->
         <?php if (!$search_q && !empty($categories_list)): ?>
         <section aria-label="Explore topics" class="mb-16">
             <div class="flex items-center justify-between mb-6">
@@ -586,7 +586,7 @@ foreach ($home_faqs as $fq) {
         </section>
         <?php endif; ?>
 
-        <!-- ── AEO / GEO EDITORIAL FAQ SECTION (Google AI Overviews & Featured Snippets) ── -->
+        <!-- â”€â”€ AEO / GEO EDITORIAL FAQ SECTION (Google AI Overviews & Featured Snippets) â”€â”€ -->
         <?php if (!$search_q && $page === 1): ?>
         <section aria-label="Frequently asked questions about Breezekings" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
             <div class="max-w-3xl mb-6">
