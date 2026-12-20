@@ -42,6 +42,7 @@ $core_pages = [
     ['loc' => '/privacy-policy',       'file' => 'privacy-policy.php', 'changefreq' => 'yearly',  'priority' => '0.3', 'lastmod' => null],
     ['loc' => '/terms-and-conditions', 'file' => 'termsofservices.php','changefreq' => 'yearly',  'priority' => '0.3', 'lastmod' => null],
     ['loc' => '/cookie-policy',        'file' => 'cookie-policy.php',  'changefreq' => 'yearly',  'priority' => '0.3', 'lastmod' => null],
+    ['loc' => '/disclaimer',           'file' => 'disclaimer.php',     'changefreq' => 'yearly',  'priority' => '0.3', 'lastmod' => null],
 ];
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

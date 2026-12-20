@@ -227,7 +227,8 @@ $footer_email = "azamwaseem44@gmail.com";
                     <li><a href="/privacy-policy"><i class="fa-solid fa-chevron-right"></i> Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions"><i class="fa-solid fa-chevron-right"></i> Terms &amp; Conditions</a></li>
                     <li><a href="/cookie-policy"><i class="fa-solid fa-chevron-right"></i> Cookie Policy / Ads Disclosure</a></li>
-                    <li><a href="/sitemap.xml" target="_blank"><i class="fa-solid fa-chevron-right"></i> XML Sitemap</a></li>
+                    <li><a href="/disclaimer"><i class="fa-solid fa-chevron-right"></i> Editorial Disclaimer</a></li>
+                    <li><a href="/sitemap-index.xml" target="_blank"><i class="fa-solid fa-chevron-right"></i> XML Sitemap</a></li>
                     <li><a href="/rss.xml" target="_blank"><i class="fa-solid fa-chevron-right"></i> RSS Feed</a></li>
                 </ul>
             </div>
@@ -253,8 +254,42 @@ $footer_email = "azamwaseem44@gmail.com";
                 <a href="/privacy-policy">Privacy Policy</a>
                 <a href="/terms-and-conditions">Terms &amp; Conditions</a>
                 <a href="/cookie-policy">Cookie Policy</a>
+                <a href="/disclaimer">Disclaimer</a>
             </nav>
         </div>
 
     </div><!-- /.bk-footer-inner -->
 </footer>
+
+<!-- Lightweight AdSense / GDPR Cookie Consent Notice (Zero CLS) -->
+<div id="bkCookieBanner" role="dialog" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:540px;margin:0 auto;z-index:9998;background:#0B1F3A;color:#fff;border:1px solid rgba(255,255,255,0.14);border-left:4px solid #C8102E;border-radius:12px;padding:14px 18px;box-shadow:0 12px 32px rgba(0,0,0,0.35);font-family:'Inter',sans-serif;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <p style="margin:0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.85);flex:1;min-width:220px;">
+            We use cookies for analytics and Google AdSense advertising. By continuing, you agree to our
+            <a href="/privacy-policy" style="color:#f87171;text-decoration:underline;">Privacy Policy</a> &amp;
+            <a href="/cookie-policy" style="color:#f87171;text-decoration:underline;">Cookie Policy</a>.
+        </p>
+        <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button type="button" id="bkCookieEssential" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;">Essential Only</button>
+            <button type="button" id="bkCookieAccept" style="background:#C8102E;color:#fff;border:none;padding:6px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Accept</button>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+    try {
+        if (!localStorage.getItem('bk_cookie_consent')) {
+            var b = document.getElementById('bkCookieBanner');
+            if (b) b.style.display = 'block';
+            var hide = function(val){
+                try { localStorage.setItem('bk_cookie_consent', val); } catch(e){}
+                if (b) b.style.display = 'none';
+            };
+            var acc = document.getElementById('bkCookieAccept');
+            var ess = document.getElementById('bkCookieEssential');
+            if (acc) acc.addEventListener('click', function(){ hide('accepted'); });
+            if (ess) ess.addEventListener('click', function(){ hide('essential'); });
+        }
+    } catch(e){}
+})();
+</script>

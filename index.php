@@ -8,10 +8,10 @@ if (!$conn) {
 
 // ── SEO: gather data before output ──────────────────────────────────────────
 $site_name    = 'Breezekings';
-$site_tagline = 'Technology, Business, Health, Entertainment, Lifestyle & News';
+$site_tagline = 'AI, Technology, Business, Health, Lifestyle & News Guides';
 $site_url     = bk_base_url();
 $current_url  = $site_url . '/';
-$meta_description = 'Breezekings covers Technology, Business, Health, Entertainment, Lifestyle, and News — clear, practical articles for readers who want the useful version of the story, not just the headline.';
+$meta_description = 'Breezekings publishes practical guides and expert reporting on AI, Technology, Business, Health, Fashion, Entertainment, Lifestyle, and World News.';
 $og_image  = $site_url . '/images/breezekings-icon-red.svg';
 $search_q  = isset($_GET['q']) ? trim(htmlspecialchars($_GET['q'])) : '';
 ?>
@@ -25,7 +25,7 @@ $search_q  = isset($_GET['q']) ? trim(htmlspecialchars($_GET['q'])) : '';
     <!-- ── Primary SEO ─────────────────────────────────────────── -->
     <title><?php echo $search_q ? 'Search: ' . $search_q . ' | ' . $site_name : $site_name . ' | ' . $site_tagline; ?></title>
     <meta name="description" content="<?php echo $meta_description; ?>">
-    <meta name="keywords" content="breezekings, blog, technology, culture, business, lifestyle, articles">
+    <meta name="keywords" content="breezekings, AI guides, technology news, business strategy, health tips, lifestyle, fashion, entertainment, online tools">
     <meta name="author" content="Breezekings Editorial">
     <meta name="robots" content="<?php echo $search_q ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'; ?>">
     <link rel="canonical" href="<?php echo $current_url; ?>">

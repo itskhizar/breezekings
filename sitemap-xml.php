@@ -49,7 +49,7 @@ if ($db_conn) {
 }
 
 // Resolve latest static core page mtime
-$core_files = ['index.php', 'about.php', 'contact.php', 'privacy-policy.php', 'termsofservices.php', 'cookie-policy.php'];
+$core_files = ['index.php', 'about.php', 'contact.php', 'privacy-policy.php', 'termsofservices.php', 'cookie-policy.php', 'disclaimer.php'];
 $latest_page_ts = 0;
 foreach ($core_files as $cf) {
     $p = __DIR__ . '/' . $cf;
