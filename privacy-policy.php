@@ -29,7 +29,7 @@ $cur_url_pp  = $site_url_pp . '/privacy-policy';
     <meta name="twitter:title" content="Privacy Policy | Breezekings">
     <meta name="twitter:description" content="Read the Breezekings Privacy Policy to understand how we collect, use, and protect your data.">
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=4">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=5">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>

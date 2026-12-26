@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
     }
     </script>
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=4">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=5">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -125,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
                     </div>
                     <div>
                         <h3 class="font-bold text-navy-900 mb-1">Response Time &amp; Location</h3>
-                        <p class="text-xs text-slate-500 mb-1">We aim to reply within <strong>2ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ3 business days</strong>.</p>
+                        <p class="text-xs text-slate-500 mb-1">We aim to reply within <strong>2ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“3 business days</strong>.</p>
                         <p class="text-slate-700 text-xs font-semibold mt-1">Breezekings &bull; Lahore, Pakistan / Worldwide</p>
                     </div>
                 </div>
@@ -141,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
                         <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-base"></i>
                         <div>
                             <p class="font-bold">Thank you! Your message has been sent successfully.</p>
-                            <p class="text-xs text-emerald-700 mt-1">Our editorial desk has received your note at azamwaseem44@gmail.com and will respond within 2ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ3 business days.</p>
+                            <p class="text-xs text-emerald-700 mt-1">Our editorial desk has received your note at azamwaseem44@gmail.com and will respond within 2ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“3 business days.</p>
                         </div>
                     </div>
                 <?php elseif ($msg_status === 'error'): ?>

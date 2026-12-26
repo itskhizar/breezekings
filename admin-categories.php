@@ -59,7 +59,7 @@ if (isset($_GET['del_cat'])) {
     <title>Blog Categories | BlogAdmin</title>
     
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=4">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=5">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
