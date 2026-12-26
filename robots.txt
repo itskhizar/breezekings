@@ -7,7 +7,30 @@ Allow: /
 Allow: /css/
 Allow: /images/
 
+# ── Explicitly allow major AI Search & Answer Engine Crawlers (GEO/AEO) ──
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 # ── Block private admin & backend routes ─────────────────────────────────
+User-agent: *
 Disallow: /login
 Disallow: /login.php
 Disallow: /dashboard
@@ -35,9 +58,10 @@ Disallow: /include/
 Disallow: /vendor/
 Disallow: /410.php
 
-# ── Block query-string-only duplicates ───────────────────────────────────
+# ── Block query-string-only duplicates & internal search ─────────────────
 Disallow: /*?logout=*
 Disallow: /*?msg=*
+Disallow: /*?q=*
 
 # ── Sitemaps & Feed ──────────────────────────────────────────────────────
 Sitemap: https://breezekings.com/sitemap-index.xml

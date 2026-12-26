@@ -72,7 +72,7 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
     <meta property="og:title" content="<?php echo htmlspecialchars($category_name); ?> | Breezekings">
     <meta property="og:description" content="<?php echo $cat_meta_desc; ?>">
     <meta property="og:url" content="<?php echo $canonical_cat; ?>">
-    <meta property="og:image" content="<?php echo $site_url_cat; ?>/images/breezekings-icon-red.svg">
+    <meta property="og:image" content="<?php echo $site_url_cat; ?>/images/breezekings-og.png">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter Card -->
@@ -80,7 +80,7 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
     <meta name="twitter:site" content="@breezekings">
     <meta name="twitter:title" content="<?php echo htmlspecialchars($category_name); ?> | Breezekings">
     <meta name="twitter:description" content="<?php echo $cat_meta_desc; ?>">
-    <meta name="twitter:image" content="<?php echo $site_url_cat; ?>/images/breezekings-icon-red.svg">
+    <meta name="twitter:image" content="<?php echo $site_url_cat; ?>/images/breezekings-og.png">
 
     <!-- Structured Data: CollectionPage & BreadcrumbList -->
     <script type="application/ld+json">
@@ -121,7 +121,7 @@ $cat_meta_desc  = htmlspecialchars(bk_category_meta_description($category_name))
     }
     </script>
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=4">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

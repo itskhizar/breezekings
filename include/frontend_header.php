@@ -3,6 +3,16 @@ $current_page = basename($_SERVER['PHP_SELF']);
 $_site_url = bk_base_url();
 $contact_email = "azamwaseem44@gmail.com";
 ?>
+<script>
+(function(){
+    try {
+        var t = localStorage.getItem('bk_theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    } catch(e){}
+})();
+</script>
 
 <style>
     :root {
@@ -453,6 +463,12 @@ $_more_cats = array_slice($_all_cats, 5);
                 </button>
             </form>
 
+            <!-- Theme Toggle (Light / Dark Mode) -->
+            <button type="button" id="bk-theme-toggle" aria-label="Toggle dark mode" title="Toggle Light / Dark mode"
+                style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .2s;">
+                <i id="bk-theme-icon" class="fa-solid fa-moon text-xs"></i>
+            </button>
+
             <!-- Contact Us Button -->
             <a href="mailto:<?= $contact_email ?>" class="bk-contact-link" aria-label="Contact Breezekings by email">
                 <i class="fa-solid fa-envelope"></i> Contact Us
@@ -468,7 +484,7 @@ $_more_cats = array_slice($_all_cats, 5);
                     </a>
                 </div>
             <?php else: ?>
-                <a href="/login.php" class="bk-login-btn" aria-label="Sign In">
+                <a href="/login" class="bk-login-btn" aria-label="Sign In">
                     <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
                     <span>Login</span>
                 </a>
@@ -548,6 +564,23 @@ $_more_cats = array_slice($_all_cats, 5);
     function openMenu()  { menu.classList.add('open');  openBtn.setAttribute('aria-expanded','true');  document.body.style.overflow='hidden'; }
     function closeMenu() { menu.classList.remove('open'); openBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
     window.addEventListener('resize', function(){ if (window.innerWidth >= 1024 && menu && menu.classList.contains('open')) closeMenu(); });
+
+    // Light / Dark Mode Toggle
+    var themeBtn  = document.getElementById('bk-theme-toggle');
+    var themeIcon = document.getElementById('bk-theme-icon');
+    function syncThemeIcon() {
+        if (!themeIcon) return;
+        var isDark = document.documentElement.classList.contains('dark');
+        themeIcon.className = isDark ? 'fa-solid fa-sun text-xs text-amber-300' : 'fa-solid fa-moon text-xs';
+    }
+    syncThemeIcon();
+    if (themeBtn) {
+        themeBtn.addEventListener('click', function(){
+            var isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('bk_theme', isDark ? 'dark' : 'light'); } catch(e){}
+            syncThemeIcon();
+        });
+    }
     openBtn.addEventListener('click', openMenu);
     closeBtn.addEventListener('click', closeMenu);
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });

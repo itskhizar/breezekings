@@ -11,4 +11,68 @@
     overflow-x: clip;
     -webkit-overflow-scrolling: touch;
   }
+
+  /* ── WCAG AA Dark Mode Theme (toggled via html.dark) ── */
+  html.dark body {
+    background-color: #0b1220 !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark .bg-white,
+  html.dark .bg-slate-50,
+  html.dark .bg-\[\#fafafa\] {
+    background-color: #111c30 !important;
+  }
+  html.dark .bg-slate-100 {
+    background-color: #1a2740 !important;
+  }
+  html.dark .border-slate-100,
+  html.dark .border-slate-200,
+  html.dark .border-slate-200\/80 {
+    border-color: rgba(148, 163, 184, 0.2) !important;
+  }
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(148, 163, 184, 0.16) !important;
+  }
+  html.dark .text-navy-900,
+  html.dark .text-slate-900,
+  html.dark .text-slate-800 {
+    color: #f8fafc !important;
+  }
+  html.dark .text-slate-700,
+  html.dark .text-slate-600 {
+    color: #cbd5e1 !important;
+  }
+  html.dark .text-slate-500,
+  html.dark .text-slate-400 {
+    color: #94a3b8 !important;
+  }
+  html.dark .article-content,
+  html.dark .article-content p,
+  html.dark .article-content li {
+    color: #cbd5e1 !important;
+  }
+  html.dark .article-content h2,
+  html.dark .article-content h3,
+  html.dark .article-content h4,
+  html.dark .article-content strong {
+    color: #f8fafc !important;
+  }
+  html.dark .article-content table th {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+  }
+  html.dark .article-content table td {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+  }
+  html.dark input[type="search"],
+  html.dark input[type="text"],
+  html.dark input[type="email"],
+  html.dark textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+  }
+  html.dark .bg-crimson-600 {
+    background-color: #e11d48 !important;
+  }
 }

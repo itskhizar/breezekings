@@ -26,7 +26,7 @@ class MySQLDB
          @file_put_contents($schema_flag, (string)time());
       }
 
-      // One-time idempotent publish of flagship SEO article (runs once per environment)
+      // One-time idempotent publish of flagship SEO articles (runs once per environment)
       $seed_flag = sys_get_temp_dir() . '/bk_seed_ai_prod_2026_' . md5(DB_SERVER . '_' . DB_NAME) . '.lock';
       if (!file_exists($seed_flag) && file_exists(dirname(__DIR__) . '/seed_featured_post.php')) {
          require_once dirname(__DIR__) . '/seed_featured_post.php';
@@ -34,6 +34,15 @@ class MySQLDB
             bk_seed_flagship_ai_post($this->connection);
          }
          @file_put_contents($seed_flag, (string)time());
+      }
+
+      $seed_win11_flag = sys_get_temp_dir() . '/bk_seed_win11_speed_2026_' . md5(DB_SERVER . '_' . DB_NAME) . '.lock';
+      if (!file_exists($seed_win11_flag) && file_exists(dirname(__DIR__) . '/seed_windows11_post.php')) {
+         require_once dirname(__DIR__) . '/seed_windows11_post.php';
+         if (function_exists('bk_seed_windows11_speed_post')) {
+            bk_seed_windows11_speed_post($this->connection);
+         }
+         @file_put_contents($seed_win11_flag, (string)time());
       }
 
       if (TRACK_VISITORS) {

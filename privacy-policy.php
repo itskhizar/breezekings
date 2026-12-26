@@ -22,14 +22,14 @@ $cur_url_pp  = $site_url_pp . '/privacy-policy';
     <meta property="og:title" content="Privacy Policy | Breezekings">
     <meta property="og:description" content="Read the Breezekings Privacy Policy to understand how we collect, use, and protect your data.">
     <meta property="og:url" content="<?php echo $cur_url_pp; ?>">
-    <meta property="og:image" content="<?php echo $site_url_pp; ?>/images/breezekings-icon-red.svg">
+    <meta property="og:image" content="<?php echo $site_url_pp; ?>/images/breezekings-og.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Privacy Policy | Breezekings">
     <meta name="twitter:description" content="Read the Breezekings Privacy Policy to understand how we collect, use, and protect your data.">
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=4">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>

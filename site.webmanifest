@@ -1,0 +1,21 @@
+{
+  "name": "Breezekings",
+  "short_name": "Breezekings",
+  "description": "Practical guides and reporting on AI, Technology, Business, Health, Fashion, Entertainment, Lifestyle, and World News.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/breezekings-icon-red.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

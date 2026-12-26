@@ -1,5 +1,26 @@
 <?php
-session_start();
+// Start PHP session only when needed (authenticated user, POST request, or admin/auth/contact route)
+// Keeps public blog pages stateless for Googlebot & anonymous readers (zero Set-Cookie, fast CDN/browser caching)
+$_bk_script = basename($_SERVER['PHP_SELF'] ?? '');
+$_bk_session_pages = [
+   'login.php', 'dashboard.php', 'analytics_dashboard.php', 'ajax-get-chart-data.php',
+   'posts.php', 'create-post.php', 'edit-post.php', 'admin-categories.php',
+   'admin-users.php', 'admin-comments.php', 'settings.php', 'process.php', 'contact.php'
+];
+$_bk_needs_session = (
+   ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' ||
+   in_array($_bk_script, $_bk_session_pages, true) ||
+   isset($_COOKIE[session_name()]) ||
+   isset($_COOKIE['cookname']) ||
+   isset($_GET['msg'])
+);
+if ($_bk_needs_session) {
+   session_start();
+} else {
+   if (!headers_sent()) {
+      header('Cache-Control: public, max-age=300, stale-while-revalidate=3600');
+   }
+}
 
 require_once(__DIR__ . "/database.php");
 require_once(__DIR__ . "/mailer.php");

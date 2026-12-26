@@ -155,18 +155,38 @@ $footer_email = "azamwaseem44@gmail.com";
     .bk-footer-legal a:hover { color: rgba(255,255,255,.8); }
 </style>
 
-<!-- Schema.org Organization -->
+<!-- Schema.org Organization (Full Entity Schema for SEO & GEO) -->
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://breezekings.com/#organization",
     "name": "Breezekings",
-    "url": "https://breezekings.com",
-    "logo": "https://breezekings.com/images/breezekings-icon-red.svg",
+    "legalName": "Breezekings Digital Publishing",
+    "identifier": "https://breezekings.com/#organization",
+    "foundingDate": "2025",
+    "url": "https://breezekings.com/",
+    "logo": {
+        "@type": "ImageObject",
+        "url": "https://breezekings.com/images/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+    },
+    "knowsAbout": [
+        "Artificial Intelligence",
+        "Technology",
+        "Software Guides",
+        "Business Strategy",
+        "Cybersecurity",
+        "Health and Wellness",
+        "Lifestyle",
+        "World News"
+    ],
     "contactPoint": {
         "@type": "ContactPoint",
         "email": "<?= $footer_email ?>",
-        "contactType": "customer support"
+        "contactType": "editorial support",
+        "availableLanguage": "English"
     }
 }
 </script>
@@ -255,41 +275,62 @@ $footer_email = "azamwaseem44@gmail.com";
                 <a href="/terms-and-conditions">Terms &amp; Conditions</a>
                 <a href="/cookie-policy">Cookie Policy</a>
                 <a href="/disclaimer">Disclaimer</a>
+                <button type="button" id="bkCookieReopen" style="background:none;border:none;padding:0;font-size:0.75rem;color:rgba(255,255,255,.5);cursor:pointer;">Cookie Settings</button>
             </nav>
         </div>
 
     </div><!-- /.bk-footer-inner -->
 </footer>
 
-<!-- Lightweight AdSense / GDPR Cookie Consent Notice (Zero CLS) -->
-<div id="bkCookieBanner" role="dialog" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:540px;margin:0 auto;z-index:9998;background:#0B1F3A;color:#fff;border:1px solid rgba(255,255,255,0.14);border-left:4px solid #C8102E;border-radius:12px;padding:14px 18px;box-shadow:0 12px 32px rgba(0,0,0,0.35);font-family:'Inter',sans-serif;">
+<!-- Lightweight AdSense / GDPR Google Consent Mode v2 Banner (Zero CLS) -->
+<div id="bkCookieBanner" role="dialog" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;margin:0 auto;z-index:9998;background:#0B1F3A;color:#fff;border:1px solid rgba(255,255,255,0.16);border-left:4px solid #C8102E;border-radius:12px;padding:14px 18px;box-shadow:0 12px 32px rgba(0,0,0,0.4);font-family:'Inter',sans-serif;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-        <p style="margin:0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.85);flex:1;min-width:220px;">
-            We use cookies for analytics and Google AdSense advertising. By continuing, you agree to our
+        <p style="margin:0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.88);flex:1;min-width:220px;">
+            We use cookies for analytics and Google AdSense advertising. Manage your preferences anytime or review our
             <a href="/privacy-policy" style="color:#f87171;text-decoration:underline;">Privacy Policy</a> &amp;
             <a href="/cookie-policy" style="color:#f87171;text-decoration:underline;">Cookie Policy</a>.
         </p>
         <div style="display:flex;gap:8px;flex-shrink:0;">
-            <button type="button" id="bkCookieEssential" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;">Essential Only</button>
-            <button type="button" id="bkCookieAccept" style="background:#C8102E;color:#fff;border:none;padding:6px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Accept</button>
+            <button type="button" id="bkCookieEssential" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.22);padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;">Essential Only</button>
+            <button type="button" id="bkCookieAccept" style="background:#C8102E;color:#fff;border:none;padding:6px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">Accept All</button>
         </div>
     </div>
 </div>
 <script>
 (function(){
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    function applyConsent(granted) {
+        var state = granted ? 'granted' : 'denied';
+        gtag('consent', 'update', {
+            ad_storage: state,
+            analytics_storage: state,
+            ad_user_data: state,
+            ad_personalization: state
+        });
+    }
     try {
-        if (!localStorage.getItem('bk_cookie_consent')) {
-            var b = document.getElementById('bkCookieBanner');
-            if (b) b.style.display = 'block';
-            var hide = function(val){
-                try { localStorage.setItem('bk_cookie_consent', val); } catch(e){}
-                if (b) b.style.display = 'none';
-            };
-            var acc = document.getElementById('bkCookieAccept');
-            var ess = document.getElementById('bkCookieEssential');
-            if (acc) acc.addEventListener('click', function(){ hide('accepted'); });
-            if (ess) ess.addEventListener('click', function(){ hide('essential'); });
-        }
+        var saved = localStorage.getItem('bk_cookie_consent');
+        var b = document.getElementById('bkCookieBanner');
+        gtag('consent', 'default', {
+            ad_storage: saved === 'accepted' ? 'granted' : 'denied',
+            analytics_storage: saved === 'accepted' ? 'granted' : 'denied',
+            ad_user_data: saved === 'accepted' ? 'granted' : 'denied',
+            ad_personalization: saved === 'accepted' ? 'granted' : 'denied',
+            wait_for_update: 500
+        });
+        if (!saved && b) b.style.display = 'block';
+        var saveChoice = function(val){
+            try { localStorage.setItem('bk_cookie_consent', val); } catch(e){}
+            applyConsent(val === 'accepted');
+            if (b) b.style.display = 'none';
+        };
+        var acc = document.getElementById('bkCookieAccept');
+        var ess = document.getElementById('bkCookieEssential');
+        var reopen = document.getElementById('bkCookieReopen');
+        if (acc) acc.addEventListener('click', function(){ saveChoice('accepted'); });
+        if (ess) ess.addEventListener('click', function(){ saveChoice('essential'); });
+        if (reopen && b) reopen.addEventListener('click', function(){ b.style.display = 'block'; });
     } catch(e){}
 })();
 </script>

@@ -18,7 +18,7 @@ if ($session->userlevel < 4) {
     <title>Manage Admins | BlogAdmin</title>
     
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=4">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

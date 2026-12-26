@@ -22,14 +22,14 @@ $cur_url_tos  = $site_url_tos . '/terms-and-conditions';
     <meta property="og:title" content="Terms &amp; Conditions | Breezekings">
     <meta property="og:description" content="Review the Terms &amp; Conditions governing your use of Breezekings.">
     <meta property="og:url" content="<?php echo $cur_url_tos; ?>">
-    <meta property="og:image" content="<?php echo $site_url_tos; ?>/images/breezekings-icon-red.svg">
+    <meta property="og:image" content="<?php echo $site_url_tos; ?>/images/breezekings-og.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Terms &amp; Conditions | Breezekings">
     <meta name="twitter:description" content="Review the Terms &amp; Conditions governing your use of Breezekings.">
 
-    <link rel="stylesheet" href="/css/tailwind.min.css?v=3">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=4">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
