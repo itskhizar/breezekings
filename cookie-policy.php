@@ -13,7 +13,10 @@ $canonical_url = $site_url . '/cookie-policy';
     <meta name="description" content="Learn how Breezekings uses cookies and how Google AdSense serves relevant advertising. Manage and opt out of advertising cookies.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="<?= $canonical_url ?>">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0B1F3A">
 
     <!-- Open Graph -->

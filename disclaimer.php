@@ -15,7 +15,10 @@ $cur_url_d  = $site_url_d . '/disclaimer';
     <link rel="canonical" href="<?php echo $cur_url_d; ?>">
     <link rel="alternate" hreflang="en" href="<?php echo $cur_url_d; ?>">
     <link rel="alternate" hreflang="x-default" href="<?php echo $cur_url_d; ?>">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0B1F3A">
 
     <!-- Open Graph -->

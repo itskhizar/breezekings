@@ -13,7 +13,10 @@ $cur_url_pp  = $site_url_pp . '/privacy-policy';
     <meta name="description" content="Read the Breezekings Privacy Policy to understand how we collect, use, and protect your personal data, including our Google AdSense and cookie disclosures.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="<?php echo $cur_url_pp; ?>">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0B1F3A">
 
     <!-- Open Graph -->

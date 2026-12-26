@@ -9,22 +9,39 @@ $msg_status = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
     // 1. Honeypot check
     if (!empty($_POST['hp_company'])) {
-        // Silent bot discard
         header("Location: /contact?status=success");
         exit();
     }
 
-    $name    = trim(htmlspecialchars($_POST['name'] ?? ''));
-    $email   = trim(filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL));
-    $subject = trim(htmlspecialchars($_POST['subject'] ?? ''));
-    $message = trim(htmlspecialchars($_POST['message'] ?? ''));
-
-    if (empty($name) || empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL) || empty($message)) {
+    // 2. IP rate limit (max 5 submissions per 15 minutes)
+    $ip_key = 'bk_contact_' . md5($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    $rl_file = sys_get_temp_dir() . '/' . $ip_key . '.json';
+    $now = time();
+    $hits = [];
+    if (file_exists($rl_file)) {
+        $decoded = json_decode((string)@file_get_contents($rl_file), true);
+        if (is_array($decoded)) {
+            $hits = array_values(array_filter($decoded, function ($t) use ($now) { return ($now - (int)$t) < 900; }));
+        }
+    }
+    if (count($hits) >= 5) {
         $msg_status = 'error';
     } else {
-        // Send via PHPMailer (falls back to PHP mail() automatically)
-        $sent = $mailer->sendContactForm($name, $email, $subject, $message);
-        $msg_status = $sent ? 'success' : 'error';
+        $hits[] = $now;
+        @file_put_contents($rl_file, json_encode($hits));
+
+        $name    = trim(htmlspecialchars($_POST['name'] ?? ''));
+        $email   = trim(filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL));
+        $subject = trim(htmlspecialchars($_POST['subject'] ?? ''));
+        $message = trim(htmlspecialchars($_POST['message'] ?? ''));
+
+        if (empty($name) || empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL) || empty($message)) {
+            $msg_status = 'error';
+        } else {
+            // Send via PHPMailer (falls back to PHP mail() automatically)
+            $sent = $mailer->sendContactForm($name, $email, $subject, $message);
+            $msg_status = $sent ? 'success' : 'error';
+        }
     }
 }
 ?>
@@ -38,7 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
     <meta name="description" content="Contact the Breezekings editorial and advertising teams. Send story tips, corrections, partnership inquiries, or general feedback to azamwaseem44@gmail.com.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="<?php echo $cur_url_c; ?>">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/images/breezekings-icon-red.svg">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0B1F3A">
 
     <!-- Open Graph -->
@@ -125,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
                     </div>
                     <div>
                         <h3 class="font-bold text-navy-900 mb-1">Response Time &amp; Location</h3>
-                        <p class="text-xs text-slate-500 mb-1">We aim to reply within <strong>2ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“3 business days</strong>.</p>
+                        <p class="text-xs text-slate-500 mb-1">We aim to reply within <strong>2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ3 business days</strong>.</p>
                         <p class="text-slate-700 text-xs font-semibold mt-1">Breezekings &bull; Lahore, Pakistan / Worldwide</p>
                     </div>
                 </div>
@@ -141,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
                         <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-base"></i>
                         <div>
                             <p class="font-bold">Thank you! Your message has been sent successfully.</p>
-                            <p class="text-xs text-emerald-700 mt-1">Our editorial desk has received your note at azamwaseem44@gmail.com and will respond within 2ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“3 business days.</p>
+                            <p class="text-xs text-emerald-700 mt-1">Our editorial desk has received your note at azamwaseem44@gmail.com and will respond within 2ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ3 business days.</p>
                         </div>
                     </div>
                 <?php elseif ($msg_status === 'error'): ?>
